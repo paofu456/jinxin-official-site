@@ -48,6 +48,10 @@ table {
   .container-middle {width:1400px;}
 }
 .container {margin:0 auto;width:1200px;}
+@media (max-width: 800px) {
+  body { min-width: 0; }
+  .container-middle, .container { width: 100%; }
+}
 .clearfix:before,.clearfix:after,
 .container:before,.container:after,
 .container-middle:before,.container-middle:after{
