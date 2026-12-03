@@ -28,13 +28,33 @@ const certificateSeo=lang==='en'?({
   '/article/zzzs/p1.html':{title:'Qualifications & Certifications — Page 1 | GSIN',description:"Page 1 of GSIN's certification archive: business licence, construction qualifications, high-tech enterprise and work-safety documents."},
   '/article/zzzs/p2.html':{title:'Qualifications & Certifications — Page 2 | GSIN',description:"Page 2 of GSIN's certification archive: Work Safety Standardization Certificate, with the original Chinese scan."}
 } as Record<string,{title:string;description:string}>):undefined;
-const certificateMeta=certificateSeo?.[page.path];
-const description=certificateMeta?.description??((record.text||'').trim().slice(0,150)||`${record.title} — ${company.description}`);
+const archiveSeo=lang==='en'?({
+  '/article/detail/83.html':{title:'Xinjiang Cigarette Factory Steel Structure Project | GSIN',description:'Project case: Hongyun Honghe Xinjiang Cigarette Factory in Urumqi — a 77,920 m² industrial complex with a 78 m bolt-ball space-frame roof.'},
+  '/article/detail/132.html':{title:'Huizhou Sports Center Steel Structure Project | GSIN',description:'Project case: Huizhou Sports Center, a 66,000 m² steel structure venue and National Quality Engineering Silver Award winner.'},
+  '/article/gjg.html':{title:'Super High-Rise Steel Structure Projects | GSIN',description:'Explore GSIN super high-rise steel structure projects, including Shenwan Huiyun Center and One Shenzhen Bay, with heights, floors and project facts.'}
+} as Record<string,{title:string;description:string}>):undefined;
+function describeEnglish(value:string,fallback:string){
+  const source=value.replace(/\s+/g,' ').trim()||fallback;
+  const terminal=/[.!?。！？]["')\]]?$/;
+  const clean=(text:string)=>text.replace(/[\s,;:–—-]+$/,'').trim().replace(/([^.!?。！？])$/,'$1.');
+  if(source.length<=160&&(source.length<=110||terminal.test(source)))return source;
+  const clipped=source.slice(0,160);
+  if(terminal.test(clipped))return clipped.trim();
+  const sentenceEnd=Math.max(clipped.lastIndexOf('. '),clipped.lastIndexOf('! '),clipped.lastIndexOf('? '));
+  if(sentenceEnd>=110)return clipped.slice(0,sentenceEnd+1).trim();
+  const clauseEnd=Math.max(clipped.lastIndexOf(', '),clipped.lastIndexOf('; '),clipped.lastIndexOf(': '));
+  if(clauseEnd>=110)return clean(clipped.slice(0,clauseEnd+1));
+  const wordEnd=clipped.lastIndexOf(' ');
+  const shortened=wordEnd>=110?clipped.slice(0,wordEnd):clipped;
+  return clean(shortened.replace(/\s+(?:a|an|the|and|or|of|for|to|in|on|at|by|from|with|about)$/i,''));
+}
+const recordMeta=archiveSeo?.[page.path]??certificateSeo?.[page.path];
+const description=recordMeta?.description??(lang==='en'?describeEnglish(record.text||'',`${record.title} — ${company.description}`):((record.text||'').trim().slice(0,150)||`${record.title} — ${company.description}`));
 const submenu=lang==='en'?record.submenu.map(item=>({...item,href:/^\/(article|page|download)\//.test(item.href)?'/en'+item.href:item.href})):record.submenu;
 const contentHtml=localizeArchiveHtml(record.html,lang);
 const noindex=lang==='en'&&page.path==='/article/zzzs/p1.html';
 ---
-<Layout title={certificateMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={alternate}>
+<Layout title={recordMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={alternate}>
 {untranslated&&<div class="wrap" style="padding-top:24px"><aside class="record-note" lang="en">{strings.zhOnlyNote}</aside></div>}
 {isContact?<CompanyContact lang={lang}/>:project?<ProjectDetail project={project} lang={lang}/>:corporate?<CorporateRecord page={record} lang={lang}/>:page.kind==='news'?<NewsRecord page={record} lang={lang}/>:<>
 <section class={'page-heading '+(page.kind==='project'?'project-heading':'')}><div class="wrap"><div class="breadcrumbs"><a href={toLocalePath(lang,'/')}>{strings.breadcrumbHome}</a><span>/</span><span>{category}</span></div><h1>{record.title}</h1><p>{page.kind==='project'?strings.projectHeadingText:page.kind==='news'?strings.newsHeadingText:strings.defaultHeadingText}</p></div></section>
