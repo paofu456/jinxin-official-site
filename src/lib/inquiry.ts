@@ -30,6 +30,15 @@ export function mountInquiryForm(form: HTMLFormElement): void {
       (url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) && !url.username && !url.password;
   } catch { /* Missing configuration keeps the form closed. */ }
 
+  button.addEventListener('click', () => {
+    const analytics = window as Window & {
+      gtag?: (command: 'event', name: 'inquiry_submit_click') => void;
+    };
+    if (typeof analytics.gtag === 'function') {
+      analytics.gtag('event', 'inquiry_submit_click');
+    }
+  });
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
