@@ -8,6 +8,9 @@ import ProjectDetail from '../project/ProjectDetail.astro';
 import CorporateRecord from '../records/CorporateRecord.astro';
 import NewsRecord from '../records/NewsRecord.astro';
 import { getCompany, t, toLocalePath, type Locale } from '../../i18n/ui';
+import { siteConfig } from '../../../site.config';
+import { entityIds } from '../../lib/schema';
+import { qualificationCredentials, qualificationFaqs } from '../../data/qualification-en';
 interface Props {page:typeof archive[number]; lang?: Locale;}
 const {page, lang='zh'}=Astro.props;
 const company=getCompany(lang);
@@ -53,8 +56,33 @@ const description=recordMeta?.description??(lang==='en'?describeEnglish(record.t
 const submenu=lang==='en'?record.submenu.map(item=>({...item,href:/^\/(article|page|download)\//.test(item.href)?'/en'+item.href:item.href})):record.submenu;
 const contentHtml=localizeArchiveHtml(record.html,lang);
 const noindex=lang==='en'&&page.path==='/article/zzzs/p1.html';
+const canonicalUrl=(path:string)=>siteConfig.siteUrl?new URL(path,siteConfig.siteUrl).toString():path;
+const qualificationStructuredData=lang==='en'&&page.path==='/article/zzzs.html'?JSON.stringify({
+  '@context':'https://schema.org',
+  '@graph':[
+    {
+      '@type':'Organization',
+      '@id':entityIds.organizationId,
+      hasCredential:qualificationCredentials.map(credential=>({
+        '@type':'EducationalOccupationalCredential',
+        name:credential.name,
+        credentialCategory:credential.category,
+        description:credential.description,
+      })),
+    },
+    {
+      '@type':'FAQPage',
+      '@id':canonicalUrl('/en/article/zzzs.html')+'#faq',
+      mainEntity:qualificationFaqs.map(faq=>({
+        '@type':'Question',
+        name:faq.question,
+        acceptedAnswer:{'@type':'Answer',text:faq.answer},
+      })),
+    },
+  ],
+}):undefined;
 ---
-<Layout title={recordMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={alternate}>
+<Layout title={recordMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={alternate} structuredData={qualificationStructuredData}>
 {untranslated&&<div class="wrap" style="padding-top:24px"><aside class="record-note" lang="en">{strings.zhOnlyNote}</aside></div>}
 {isContact?<CompanyContact lang={lang}/>:project?<ProjectDetail project={project} lang={lang}/>:corporate?<CorporateRecord page={record} lang={lang}/>:page.kind==='news'?<NewsRecord page={record} lang={lang}/>:<>
 <section class={'page-heading '+(page.kind==='project'?'project-heading':'')}><div class="wrap"><div class="breadcrumbs"><a href={toLocalePath(lang,'/')}>{strings.breadcrumbHome}</a><span>/</span><span>{category}</span></div><h1>{record.title}</h1><p>{page.kind==='project'?strings.projectHeadingText:page.kind==='news'?strings.newsHeadingText:strings.defaultHeadingText}</p></div></section>

@@ -1,9 +1,8 @@
 ---
-import catalog from '../../data/project-catalog.json';
-import { localizeArchiveHtml } from '../../lib/catalog';
+import { localizeArchiveHtml, type LocalizedProject } from '../../lib/catalog';
 import { t, toLocalePath, type Locale } from '../../i18n/ui';
 import { business } from '../../data/business';
-interface Props { project: typeof catalog[number]; lang?: Locale; }
+interface Props { project: LocalizedProject; lang?: Locale; }
 const { project, lang='zh' } = Astro.props;
 const strings=t(lang).project;
 // Keep project illustrations inline; image-only links should not open raw files.
@@ -16,7 +15,7 @@ const relatedBusinessTitle=relatedBusiness?(lang==='en'?relatedBusiness.en.title
 ---
 <section class="detail-heading wrap">
 <nav class="breadcrumbs" aria-label={t(lang).breadcrumb.aria}><a href={toLocalePath(lang,'/')}>{t(lang).breadcrumb.home}</a><span>/</span><a href={toLocalePath(lang,'/projects/')}>{strings.breadcrumbSection}</a></nav>
-<p class="eyebrow">{project.categories.join(' · ')}</p><h1>{project.title}</h1><p class="detail-intro">{project.summary}</p>
+<p class="eyebrow">{project.categories.join(' · ')}</p><h1>{project.h1 ?? project.title}</h1><p class="detail-intro">{project.summary}</p>
 </section>
 {project.images[0]&&<figure class="project-cover wrap"><div class="project-cover-image"><img src={project.images[0].src} alt={project.images[0].alt} fetchpriority="high"/></div><figcaption>{strings.coverCaption}</figcaption></figure>}
 <section class="wrap project-information">

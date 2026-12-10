@@ -1,10 +1,9 @@
 ---
 import { siteConfig } from '../../site.config';
 import archive from '../data/archive.json';
-import { alternateLocalePath, getCompany, t, toLocalePath, type Locale } from '../i18n/ui';
+import { alternateLocalePath, t, toLocalePath, type Locale } from '../i18n/ui';
 interface Props { home?: boolean; lang?: Locale; alternate?: string; }
 const {home=false, lang='zh', alternate}=Astro.props;
-const company=getCompany(lang);
 const strings=t(lang);
 const rawPath=Astro.url.pathname;
 const path=lang==='en'?(rawPath.slice(3)||'/'):rawPath;
@@ -29,7 +28,7 @@ const switchHref=alternateLocalePath(rawPath,alternate);
 ---
 <header class="gsin-header" data-site-header>
  <div class="gsin-header-inner">
-  <a class="gsin-logo" href={toLocalePath(lang,'/')} aria-label={strings.header.logoAria}><img src="/media/aa610ace6fdd23b1.png" alt="GSIN 金鑫绿建" width="136" height="40"/></a>
+  <a class="gsin-logo" href={toLocalePath(lang,'/')} aria-label={strings.header.logoAria}><img src="/media/gsin-logo.png" alt={strings.header.logoAlt} width="136" height="40"/></a>
   <button class="gsin-menu-button" type="button" aria-expanded="false" aria-controls="gsin-navigation">{strings.header.menu}</button>
   <nav class="gsin-navigation" id="gsin-navigation" aria-label={strings.header.navAria}>{nav.map(item=><div class="gsin-nav-item"><a class="gsin-category" href={item.href} aria-current={active===item.href?'page':undefined}>{item.label}</a>{dropdowns[item.href]&&<div class="gsin-dropdown"><img src={dropdowns[item.href].image} alt="" aria-hidden="true" width="166" height="117"/><div>{dropdowns[item.href].links.map(link=><a href={link.href}>{link.label}</a>)}</div></div>}</div>)}</nav>
   <div class="gsin-search"><button class="gsin-search-toggle" type="button" aria-label={strings.header.searchAria} aria-expanded="false" aria-controls="gsin-search-form"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></button><form id="gsin-search-form" class="gsin-search-form" role="search" action={toLocalePath(lang,'/projects/')} hidden><input type="search" name="q" aria-label={strings.header.searchPlaceholder} placeholder={strings.header.searchPlaceholder} required/><button type="submit">{strings.header.searchSubmit}</button></form></div>

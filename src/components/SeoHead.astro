@@ -2,6 +2,7 @@
 import GoogleAnalytics from "./GoogleAnalytics.astro";
 import { siteConfig } from "../../site.config";
 import { localeMeta, type Locale } from "../i18n/ui";
+import { organizationSchema } from "../lib/schema";
 
 interface Props {
   title: string;
@@ -9,10 +10,11 @@ interface Props {
   image?: string;
   noindex?: boolean;
   lang?: Locale;
+  alternatePath?: string;
   structuredData?: string;
 }
 
-const { title, description, image, noindex = false, lang = "zh", structuredData } = Astro.props;
+const { title, description, image, noindex = false, lang = "zh", alternatePath, structuredData } = Astro.props;
 const shouldIndex = siteConfig.siteMode === "production" && !noindex;
 // Match the final clean-route directories while retaining legacy .html URLs.
 let canonicalPath = Astro.url.pathname;
@@ -26,6 +28,7 @@ if (canonicalPath.endsWith("/index.html")) {
   canonicalPath += "/";
 }
 const canonical = siteConfig.siteUrl ? new URL(canonicalPath, siteConfig.siteUrl).toString() : undefined;
+const alternateCanonical = alternatePath && siteConfig.siteUrl ? new URL(alternatePath, siteConfig.siteUrl).toString() : undefined;
 const socialImage = image && siteConfig.siteUrl ? new URL(image, siteConfig.siteUrl).toString() : undefined;
 ---
 
@@ -34,6 +37,11 @@ const socialImage = image && siteConfig.siteUrl ? new URL(image, siteConfig.site
 <meta name="description" content={description} />
 <meta name="robots" content={shouldIndex ? "index,follow" : "noindex,nofollow"} />
 {canonical && <link rel="canonical" href={canonical} />}
+{shouldIndex && canonical && alternateCanonical && <>
+<link rel="alternate" hreflang={lang === "en" ? "zh-CN" : "en"} href={alternateCanonical} />
+<link rel="alternate" hreflang={lang === "en" ? "en" : "zh-CN"} href={canonical} />
+<link rel="alternate" hreflang="x-default" href={lang === "en" ? canonical : alternateCanonical} />
+</>}
 <meta property="og:type" content="website" />
 <meta property="og:locale" content={localeMeta[lang].ogLocale} />
 <meta property="og:title" content={title} />
@@ -41,4 +49,5 @@ const socialImage = image && siteConfig.siteUrl ? new URL(image, siteConfig.site
 {canonical && <meta property="og:url" content={canonical} />}
 {socialImage && <meta property="og:image" content={socialImage} />}
 <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(organizationSchema(lang))} />
 {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}

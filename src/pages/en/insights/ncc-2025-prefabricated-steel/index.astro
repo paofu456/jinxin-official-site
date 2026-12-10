@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../../layouts/Layout.astro';
+import { entityIds } from '../../../../lib/schema';
 
 const title = 'NCC 2025 for prefabricated steel: adoption dates, documentation and what changes | GSIN Insights';
 const description = 'NCC 2025 was published on 1 May 2026 and is being adopted state by state. What Australian project teams should check, document and price when a steel structure is fabricated off site.';
@@ -52,9 +53,7 @@ const structuredData = JSON.stringify({
         url: 'https://www.szgsin.com/en/about/'
       },
       publisher: {
-        '@type': 'Organization',
-        name: 'Shenzhen GSIN Green Building Co., Ltd.',
-        url: 'https://www.szgsin.com/en/'
+        '@id': entityIds.organizationId
       },
       about: [
         { '@type': 'Thing', name: 'National Construction Code 2025' },
@@ -91,7 +90,7 @@ const adoption = [
   ['Northern Territory', 'No NCC 2025 adoption announced', 'NCC 2022 continues to apply']
 ];
 ---
-<Layout title={title} description={description} lang="en" alternate="/en/insights/" showInquiry={false} structuredData={structuredData}>
+<Layout title={title} description={description} lang="en" alternate="/en/insights/" hreflang={false} showInquiry={false} structuredData={structuredData}>
   <article class="article">
     <header class="article-head">
       <div class="wrap">

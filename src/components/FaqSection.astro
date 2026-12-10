@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  eyebrow?: string;
+  note?: string;
+  items: { question: string; answer: string }[];
+  id?: string;
+}
+
+const { title, eyebrow = "FAQ", note, items, id = "faq-title" } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="wrap faq-section" aria-labelledby={id}>
+    <div class="faq-heading">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+      {note && <p class="faq-note">{note}</p>}
+    </div>
+    <div class="faq-list">
+      {items.map((item) => (
+        <article class="faq-item">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+.faq-section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:70px;padding-top:72px;padding-bottom:80px;border-top:1px solid #e3e9e4}
+.faq-heading .eyebrow{font-size:13px;color:#25845c;letter-spacing:.1em;margin:0 0 17px}
+.faq-heading h2{font-size:34px;line-height:1.5;font-weight:400;color:#243c31;margin:0 0 20px}
+.faq-note{font-size:14px;line-height:1.9;color:#758179;margin:0}
+.faq-list{border-top:1px solid #dbe3dd}
+.faq-item{padding:24px 0 25px;border-bottom:1px solid #e3e9e4}
+.faq-item h3{font-size:18px;line-height:1.7;font-weight:500;color:#263e32;margin:0 0 12px}
+.faq-item p{font-size:15px;line-height:1.95;color:#5f6d64;margin:0}
+@media(max-width:800px){.faq-section{grid-template-columns:1fr;gap:28px;padding-top:48px;padding-bottom:55px}.faq-heading h2{font-size:28px}}
+</style>

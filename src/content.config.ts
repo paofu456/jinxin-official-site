@@ -21,10 +21,27 @@ const seo = z.object({
   description: z.string().min(40).max(170),
 });
 
+const facts = z.array(
+  z.object({
+    label: z.string().min(1),
+    value: z.string().min(1),
+  }),
+).default([]);
+
+const faqs = z.array(
+  z.object({
+    question: z.string().min(1),
+    answer: z.string().min(1),
+  }),
+).default([]);
+
 const productsSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: z.string().min(1),
   summary: z.string().min(1),
+  lead: z.string().min(1).optional(),
+  businessFacts: facts,
+  faqs,
   draft: z.boolean().default(false),
   featured: z.boolean().default(false),
   order: z.number().int().nonnegative().default(0),

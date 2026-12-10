@@ -8,6 +8,7 @@ type ProjectRecord = (typeof projectsZh)[number];
 type ProjectEnFields = {
   slug?: string;
   title?: string;
+  h1?: string;
   categories?: string[];
   summary?: string;
   images?: ProjectRecord["images"];
@@ -41,11 +42,18 @@ export function localizedRecordHref(record: { path: string; slug?: string }, typ
 }
 
 /**
- * Rewrite archive-internal links in scraped HTML for the English route tree:
- * every archive path also exists under /en/, so links stay within the English frame.
+ * Promote legacy archive title boxes to real H2 headings and, for English pages,
+ * rewrite archive-internal links so every route stays inside the English frame.
  * Already-prefixed hrefs ("/en/…") are not touched.
  */
 export function localizeArchiveHtml(html: string, lang: Locale) {
-  if (lang !== "en") return html;
-  return html.replace(/href="\/(article|page|download)\//g, 'href="/en/$1/');
+  const withSemanticTitles = html.replace(
+    /<div class="m-tit">([\s\S]*?)<\/div>/g,
+    '<h2 class="m-tit">$1</h2>',
+  ).replace(
+    /<a class="m-tit"([^>]*)>([\s\S]*?)<\/a>/g,
+    '<h2 class="m-tit"><a$1>$2</a></h2>',
+  );
+  if (lang !== "en") return withSemanticTitles;
+  return withSemanticTitles.replace(/href="\/(article|page|download)\//g, 'href="/en/$1/');
 }

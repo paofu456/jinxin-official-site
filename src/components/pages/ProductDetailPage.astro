@@ -1,11 +1,13 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import ProductGallery from "../product/ProductGallery.astro";
+import FaqSection from "../FaqSection.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getProjectCatalog } from "../../lib/catalog";
 import {business} from "../../data/business";
-import { getCompany, t, toLocalePath, type Locale } from "../../i18n/ui";
+import { t, toLocalePath, type Locale } from "../../i18n/ui";
 import { siteConfig } from "../../../site.config";
+import { entityIds } from "../../lib/schema";
 
 interface Props {
   product: CollectionEntry<"products"> | CollectionEntry<"productsEn">;
@@ -14,12 +16,14 @@ interface Props {
 
 const { product, lang = "zh" } = Astro.props;
 const strings = t(lang).product;
+const lead = product.data.lead ?? product.data.summary;
+const businessFacts = product.data.businessFacts ?? [];
+const faqs = product.data.faqs ?? [];
 const { Content } = await render(product);
 const item = business.find((b) => b.slug === product.data.slug);
 const category = lang === "en" ? item?.en.category : item?.category;
 const catalog = getProjectCatalog(lang);
 const related = catalog.filter((p) => p.categories.includes(category || ""));
-const company = getCompany(lang);
 const absoluteUrl = (path: string) => siteConfig.siteUrl ? new URL(path, siteConfig.siteUrl).toString() : path;
 const productUrl = absoluteUrl(toLocalePath(lang, `/products/${product.data.slug}/`));
 const homeUrl = absoluteUrl(toLocalePath(lang, '/'));
@@ -31,24 +35,10 @@ const structuredData = JSON.stringify({
       '@type': 'Service',
       name: product.data.title,
       description: product.data.seo.description,
-      serviceType: product.data.title,
+      serviceType: "Steel Structure Design, Fabrication and Installation",
+      areaServed: "Worldwide",
       url: productUrl,
-      provider: {
-        '@type': 'Organization',
-        name: company.name,
-        alternateName: company.shortName,
-        url: siteConfig.siteUrl,
-        logo: absoluteUrl(company.logo),
-        telephone: company.phone,
-        email: company.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: company.address,
-          addressLocality: lang === 'en' ? 'Shenzhen' : '深圳市',
-          addressRegion: lang === 'en' ? 'Guangdong' : '广东省',
-          addressCountry: 'CN',
-        },
-      },
+      provider: { '@id': entityIds.organizationId },
     },
     {
       '@type': 'BreadcrumbList',
@@ -58,6 +48,15 @@ const structuredData = JSON.stringify({
         { '@type': 'ListItem', position: 3, name: product.data.title, item: productUrl },
       ],
     },
+    ...(faqs.length > 0 ? [{
+      '@type': 'FAQPage',
+      '@id': productUrl + '#faq',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    }] : []),
   ],
 });
 const detailedPages: Record<string, string> = {
@@ -77,7 +76,21 @@ const detailHref = lang === 'en' ? `/en/projects/?category=${encodeURIComponent(
   lang={lang}
   structuredData={structuredData}
 >
-  <section class="wrap business-detail-head"><nav class="breadcrumbs" aria-label={t(lang).breadcrumb.aria}><a href={toLocalePath(lang,'/')}>{t(lang).breadcrumb.home}</a><span>/</span><a href={toLocalePath(lang,'/projects/')}>{strings.breadcrumbSection}</a><span>/</span><span>{product.data.title}</span></nav><div class="business-detail-grid"><ProductGallery images={product.data.images} lang={lang}/><div><h1>{product.data.title}</h1><p>{product.data.summary}</p><a class="button green" href={toLocalePath(lang,'/contact/')}>{strings.consultCta}</a></div></div></section>
-  <section class="wrap business-detail-body"><article class="prose-site"><Content/><p><a class="text-link" href={detailHref}>{strings.detailLink}</a></p></article><aside><h2>{strings.infoHeading}</h2><dl class="parameter-list">{product.data.specifications.map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></aside></section>
+  <section class="wrap business-detail-head"><nav class="breadcrumbs" aria-label={t(lang).breadcrumb.aria}><a href={toLocalePath(lang,'/')}>{t(lang).breadcrumb.home}</a><span>/</span><a href={toLocalePath(lang,'/projects/')}>{strings.breadcrumbSection}</a><span>/</span><span>{product.data.title}</span></nav><div class="business-detail-grid"><ProductGallery images={product.data.images} lang={lang}/><div><h1>{product.data.title}</h1><p>{lead}</p><a class="button green" href={toLocalePath(lang,'/contact/')}>{strings.consultCta}</a></div></div></section>
+  {businessFacts.length > 0 && <section class="wrap product-facts" aria-labelledby="product-facts-title"><div class="product-facts-heading"><p class="eyebrow">{strings.factsEyebrow}</p><h2 id="product-facts-title">{strings.factsHeading}</h2></div><div class="product-facts-table-wrap"><table class="product-facts-table"><tbody>{businessFacts.map((fact)=><tr><th scope="row">{fact.label}</th><td>{fact.value}</td></tr>)}</tbody></table></div></section>}
+  <section class="wrap business-detail-body"><article class="prose-site"><Content/><p><a class="text-link" href={detailHref}>{strings.detailLink}</a></p></article><aside><h2>{businessFacts.length > 0 ? strings.specificationsHeading : strings.infoHeading}</h2><dl class="parameter-list">{product.data.specifications.map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl></aside></section>
+  <FaqSection title={strings.faqHeading} eyebrow={strings.faqEyebrow} note={strings.faqNote} items={faqs} id="product-faq-title"/>
   <section class="wrap business-case-entry"><div><h2>{strings.casesHeading}</h2><p>{strings.casesText(related.length)}</p></div><a href={`${toLocalePath(lang,'/projects/')}?category=${encodeURIComponent(category||t(lang).catalog.allCategory)}`}>{strings.casesLink(category||'')}</a></section>
 </BaseLayout>
+
+<style>
+.product-facts{display:grid;grid-template-columns:300px minmax(0,1fr);gap:70px;padding-top:64px;padding-bottom:64px;border-top:1px solid #e3e9e4}
+.product-facts-heading .eyebrow{font-size:13px;color:#25845c;letter-spacing:.1em;margin:0 0 17px}
+.product-facts-heading h2{font-size:34px;line-height:1.5;font-weight:400;color:#243c31;margin:0}
+.product-facts-table-wrap{border-top:1px solid #d7e1da}
+.product-facts-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.8;color:#536159}
+.product-facts-table tr{border-bottom:1px solid #e3e9e4}
+.product-facts-table th{width:34%;padding:17px 24px 17px 0;text-align:left;vertical-align:top;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#25845c}
+.product-facts-table td{padding:17px 0;vertical-align:top;color:#34483e}
+@media(max-width:800px){.product-facts{grid-template-columns:1fr;gap:26px;padding-top:44px;padding-bottom:44px}.product-facts-heading h2{font-size:28px}.product-facts-table th{width:40%;padding-right:16px}}
+</style>

@@ -56,3 +56,8 @@ html:has(.image-dialog[open]){overflow:hidden}
 .business-detail-body .prose-site ul{list-style:disc}.business-detail-body .prose-site ol{list-style:decimal}
 .business-detail-body .prose-site li{margin:0 0 .55rem;padding-left:.2rem}
 .business-detail-body .prose-site strong{color:var(--ink);font-weight:600}
+.archive-content .m-tit a{color:inherit;text-decoration:none}
+.certificate-overview-table.with-buyer-meaning tbody th{width:26%}
+.certificate-overview-table.with-buyer-meaning td:nth-child(2){width:20%}
+.certificate-overview-table.with-buyer-meaning td:nth-child(3){width:13%;white-space:normal}
+.certificate-overview-table.with-buyer-meaning td.buyer-meaning{width:41%;white-space:normal;font-size:13px;line-height:1.7;min-width:220px}
