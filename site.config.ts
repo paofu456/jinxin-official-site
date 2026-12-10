@@ -25,6 +25,7 @@ export const siteConfig = {
     { label: "Business & Projects", href: "/en/projects/" },
     { label: "Technological Innovation", href: "/en/page/zpsgjgqbjztx.html" },
     { label: "News", href: "/en/news/" },
+    { label: "Insights", href: "/en/insights/" },
     { label: "Contact Us", href: "/en/contact/" },
   ],
 };

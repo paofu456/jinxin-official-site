@@ -1,0 +1,187 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ContentHeading from '../../../components/ContentHeading.astro';
+
+const title = 'Insights | Steel Construction & Prefabricated Delivery | GSIN';
+const description = 'Practical, source-based notes on steel construction, prefabricated delivery, NCC 2025 compliance and procurement for Australian project teams.';
+---
+
+<Layout title={title} description={description} lang="en" alternate="/en/" showInquiry={false}>
+  <div class="insights-hero">
+    <ContentHeading
+      variant="tech"
+      eyebrow="GSIN INSIGHTS"
+      title="Steel construction, explained for project teams."
+      description="Practical notes on compliance, procurement and delivery for developers, head contractors and design teams working with steel in Australia."
+      image="/media/projects/shenzhen-world-convention-center-01.jpg"
+      imageAlt="Long-span steel structure at Shenzhen World Exhibition and Convention Center"
+      lang="en"
+    >
+      <p class="heading-fact">Written by GSIN's engineering and delivery team. Published in English for international projects.</p>
+    </ContentHeading>
+  </div>
+
+  <section class="insights-intro wrap" aria-labelledby="insights-intro-title">
+    <div class="insights-intro-lead">
+      <p class="eyebrow">WHY THIS SECTION EXISTS</p>
+      <h2 id="insights-intro-title">A clear view of what is changing, and what it means for a steel package.</h2>
+    </div>
+    <div class="insights-intro-copy">
+      <p>Australian projects are moving through a period of policy and code change: housing delivery targets, staggered adoption of NCC 2025, a proposed national certification pathway for prefabricated construction, and a more volatile steel cost base.</p>
+      <p>We use this space to separate what is confirmed from what is still developing, explain the commercial and technical consequences, and set out the questions a project team should settle before RFQ.</p>
+      <ul class="insights-principles">
+        <li><strong>Primary sources, dated.</strong> Each note links to the code, consultation or public report behind the claim.</li>
+        <li><strong>Project-specific, not generic.</strong> We write about what a developer, head contractor or certifier actually needs to check.</li>
+        <li><strong>Clear about scope.</strong> GSIN's project experience is in China and Southeast Asia; Australian projects require project-specific certification and Engineer of Record confirmation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="insights-topics wrap" aria-labelledby="insights-topics-title">
+    <div class="insights-section-head">
+      <div>
+        <p class="eyebrow">TOPICS</p>
+        <h2 id="insights-topics-title">Three lenses on the same decision.</h2>
+      </div>
+      <p>Every guide starts with a real project decision, not a general introduction to steel.</p>
+    </div>
+    <div class="insight-grid">
+      <article class="insight-card" id="compliance">
+        <span class="insight-number">01</span>
+        <h3>Compliance &amp; Code</h3>
+        <p>How NCC 2025, state adoption dates and the proposed prefabricated construction certification scheme affect design, documentation and approval.</p>
+        <ul>
+          <li>What changes between NCC 2022 and NCC 2025</li>
+          <li>Which state or territory rules apply to the project</li>
+          <li>What evidence a certifier may expect from an off-site manufacturer</li>
+        </ul>
+      </article>
+      <article class="insight-card" id="procurement">
+        <span class="insight-number">02</span>
+        <h3>Procurement &amp; Cost</h3>
+        <p>How steel duties, landed cost, fabrication scope and commercial terms change the number behind a tender, beyond the headline steel price.</p>
+        <ul>
+          <li>Separating commodity steel cost from fabricated package value</li>
+          <li>What to ask about origin, traceability and price validity</li>
+          <li>Which risks belong in the RFQ, not in a later variation</li>
+        </ul>
+      </article>
+      <article class="insight-card" id="delivery">
+        <span class="insight-number">03</span>
+        <h3>Project Delivery</h3>
+        <p>What long-span, high-rise and prefabricated steel projects require from design coordination, factory fabrication and site assembly.</p>
+        <ul>
+          <li>When prefabricated steel genuinely improves programme</li>
+          <li>Which interfaces need to be fixed before shop drawings</li>
+          <li>How to review a supplier's project evidence with care</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="insights-programme" id="programme" aria-labelledby="insights-programme-title">
+    <div class="wrap">
+      <div class="insights-section-head">
+        <div>
+          <p class="eyebrow">EDITORIAL PROGRAMME</p>
+          <h2 id="insights-programme-title">The first briefs we are preparing.</h2>
+        </div>
+        <p>We publish when a topic can be supported by primary sources and practical project evidence.</p>
+      </div>
+      <div class="programme-list">
+        <div class="programme-row">
+          <span class="programme-number">01</span>
+          <div><p class="programme-kicker">FLAGSHIP GUIDE</p><h3>Prefabricated steel construction in Australia: a 2026 guide to NCC 2025, certification and cost</h3></div>
+          <span class="programme-status">In preparation</span>
+        </div>
+        <div class="programme-row">
+          <span class="programme-number">02</span>
+          <div><p class="programme-kicker">COMPLIANCE · PUBLISHED</p><h3><a href="/en/insights/ncc-2025-prefabricated-steel/">NCC 2025 for prefabricated steel: what changes, and what to document</a></h3></div>
+          <span class="programme-status"><time datetime="2026-12-10">10 Dec 2026</time></span>
+        </div>
+        <div class="programme-row">
+          <span class="programme-number">03</span>
+          <div><p class="programme-kicker">CERTIFICATION</p><h3>Australia's prefabricated construction certification scheme: what manufacturers and buyers should prepare</h3></div>
+          <span class="programme-status">In preparation</span>
+        </div>
+        <div class="programme-row">
+          <span class="programme-number">04</span>
+          <div><p class="programme-kicker">PROCUREMENT</p><h3>Steel duties and landed cost in 2026: a procurement checklist for Australian builders</h3></div>
+          <span class="programme-status">In preparation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insights-cta" aria-labelledby="insights-cta-title">
+    <div class="wrap insights-cta-inner">
+      <div>
+        <p class="eyebrow light">PROJECT REVIEW</p>
+        <h2 id="insights-cta-title">Have an Australian project in front of you?</h2>
+        <p>Send the building use, location, approximate floor area, span or height, and target programme. We will outline what information is needed for a useful technical review.</p>
+      </div>
+      <a class="button cream" href="/en/contact/">Start a technical conversation</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .insights-hero :global(.page-hero):after{background:linear-gradient(90deg,rgba(9,31,24,.86),rgba(9,31,24,.56) 56%,rgba(9,31,24,.08) 96%)}
+  .insights-intro{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:90px;padding:78px 0 82px}
+  .insights-intro-lead h2{font-size:clamp(30px,3vw,44px);font-weight:500;line-height:1.35;margin:16px 0 0;max-width:560px}
+  .insights-intro-copy{color:var(--muted);font-size:15px;line-height:2}
+  .insights-intro-copy p{margin:0 0 18px}
+  .insights-principles{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+  .insights-principles li{padding:18px 0;border-bottom:1px solid var(--line);line-height:1.9}
+  .insights-principles strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .insights-topics{padding:0 0 90px}
+  .insights-section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+  .insights-section-head h2{font-size:clamp(28px,2.7vw,40px);font-weight:500;line-height:1.4;margin:12px 0 0}
+  .insights-section-head>p{max-width:360px;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+  .insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--line);gap:1px}
+  .insight-card{background:#fff;padding:34px 30px 38px;min-height:360px;display:flex;flex-direction:column}
+  .insight-number{font-family:Arial,sans-serif;font-size:12px;color:var(--green);letter-spacing:.12em;margin-bottom:52px}
+  .insight-card h3{font-size:24px;font-weight:500;line-height:1.45;margin:0 0 16px}
+  .insight-card>p{font-size:14px;line-height:1.95;color:var(--muted);margin:0 0 24px}
+  .insight-card ul{list-style:none;margin:auto 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .insight-card li{position:relative;padding-left:16px;font-size:13px;line-height:1.8;color:var(--muted)}
+  .insight-card li:before{content:'';position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--green);border-radius:50%}
+  .insights-programme{background:#f4f7f6;padding:82px 0 88px}
+  .programme-list{border-top:1px solid #ccd9d2}
+  .programme-row{display:grid;grid-template-columns:56px minmax(0,1fr) 130px;gap:28px;align-items:start;padding:26px 0;border-bottom:1px solid #ccd9d2}
+  .programme-number{font-family:Arial,sans-serif;font-size:12px;color:var(--green);letter-spacing:.12em;padding-top:5px}
+  .programme-kicker{font-size:11px;letter-spacing:.14em;color:var(--green);margin:0 0 8px}
+  .programme-row h3{font-size:19px;font-weight:500;line-height:1.7;margin:0;max-width:780px}
+  .programme-row h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  .programme-row h3 a:hover{border-bottom-color:var(--green);color:var(--green)}
+  .programme-status{font-size:12px;color:var(--muted);text-align:right;padding-top:5px}
+  .insights-cta{background:#203c32;color:#fff;padding:72px 0}
+  .insights-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:60px}
+  .insights-cta h2{font-size:clamp(30px,3vw,44px);font-weight:500;line-height:1.35;margin:14px 0 18px;color:#fff}
+  .insights-cta p{max-width:720px;margin:0;color:#d7e2da;font-size:15px;line-height:1.95}
+  .insights-cta .button{flex:0 0 auto;color:var(--ink)}
+  @media(max-width:900px){
+    .insights-intro{grid-template-columns:1fr;gap:32px;padding:55px 0 60px}
+    .insights-topics{padding-bottom:65px}
+    .insights-section-head{display:block}
+    .insights-section-head>p{margin-top:16px}
+    .insight-grid{grid-template-columns:1fr}
+    .insight-card{min-height:0}
+    .insight-number{margin-bottom:30px}
+    .insights-programme{padding:60px 0 65px}
+    .programme-row{grid-template-columns:36px minmax(0,1fr);gap:16px}
+    .programme-status{grid-column:2;text-align:left;padding-top:0}
+    .insights-cta{padding:55px 0}
+    .insights-cta-inner{display:block}
+    .insights-cta .button{margin-top:28px}
+  }
+  @media(max-width:700px){
+    .insights-hero :global(.page-hero){height:auto;min-height:560px}
+    .insights-hero :global(.page-hero):after{background:linear-gradient(180deg,rgba(9,31,24,.12),rgba(9,31,24,.58) 44%,rgba(9,31,24,.94))}
+    .insights-hero :global(.page-hero-copy){position:relative;inset:auto;min-height:560px;justify-content:flex-end;padding:34px 20px 34px}
+    .insights-hero :global(.page-hero-copy nav){margin-bottom:28px}
+    .insights-hero :global(.page-hero-copy h1){font-size:33px;line-height:1.28;margin-bottom:16px}
+    .insights-hero :global(.page-hero-description){font-size:15px;line-height:1.75}
+    .insights-hero :global(.page-hero-extra){margin-top:14px}
+  }
+</style>
