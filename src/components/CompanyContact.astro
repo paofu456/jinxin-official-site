@@ -10,14 +10,14 @@ const strings=t(lang).contact;
 const page=archive.find(p=>p.path==='/page/lxwm.html')!;
 const mapUrl=page.html.match(/class="contact-addr" href="([^"]+)"/)?.[1].replaceAll('&amp;','&');
 const submenu=lang==='en'?t('en').records.aboutSubnav:page.submenu;
-const messages={sending:strings.formSending,success:strings.formSuccess,error:strings.formError,unknown:strings.formUnknown,unavailable:strings.formUnavailable,rateLimited:strings.formRateLimited,quotaExceeded:strings.formQuotaExceeded};
+const messages={sending:strings.formSending,success:strings.formSuccess,error:strings.formError,unknown:strings.formUnknown,unavailable:strings.formUnavailable,rateLimited:strings.formRateLimited,quotaExceeded:strings.formQuotaExceeded,emailRequired:strings.formEmailRequired,emailInvalid:strings.formEmailInvalid};
 ---
 <ContentHeading title={strings.title} description={company.name} variant="corporate" lang={lang}/>
 <nav class="record-navigation wrap" aria-label={t(lang).records.subnavAria}>{submenu.map(item=><a href={item.href} aria-current={item.label===strings.title?'page':undefined}>{item.label}</a>)}</nav>
 <section class="company-contact"><div class="company-contact-inner wrap">
  <div class="contact-welcome"><h2>{strings.welcomeHeading}</h2><p>{strings.welcomeText}</p><p class="contact-hotline">{strings.hotline}<a href={'tel:'+company.phone.replace(/\s/g,'')}>{company.phone}</a></p>
  <form class="company-message" data-endpoint={siteConfig.inquiry.endpoint} data-language={lang} data-messages={JSON.stringify(messages)}>
-  <div class="company-message-fields"><label><span class="sr-only">{strings.formName}</span><input name="name" aria-label={strings.formName} placeholder={strings.formName} autocomplete="name" maxlength="100" required/></label><label><span class="sr-only">{strings.formPhone}</span><input name="phone" type="tel" aria-label={strings.formPhone} placeholder={strings.formPhone} autocomplete="tel" maxlength="60" required/></label><label><span class="sr-only">{strings.formEmail}</span><input name="email" type="email" aria-label={strings.formEmail} placeholder={strings.formEmail} autocomplete="email" maxlength="254" required/></label><label><span class="sr-only">{strings.formFax}</span><input name="fax" type="tel" aria-label={strings.formFax} placeholder={strings.formFax} maxlength="60"/></label></div>
+  <div class="company-message-fields"><label><span class="sr-only">{strings.formName}</span><input name="name" aria-label={strings.formName} placeholder={strings.formName} autocomplete="name" maxlength="100" required/></label><label><span class="sr-only">{strings.formPhone}</span><input name="phone" type="tel" aria-label={strings.formPhone} placeholder={strings.formPhone} autocomplete="tel" maxlength="60"/></label><label><span class="sr-only">{strings.formEmail}</span><input name="email" type="email" aria-label={strings.formEmail} placeholder={strings.formEmail} autocomplete="email" maxlength="254" aria-describedby="company-message-email-error" required/><span id="company-message-email-error" class="company-message-field-error" data-inquiry-email-error aria-live="polite" hidden></span></label><label><span class="sr-only">{strings.formFax}</span><input name="fax" type="tel" aria-label={strings.formFax} placeholder={strings.formFax} maxlength="60"/></label></div>
   <label class="company-message-text"><span class="sr-only">{strings.formMessage}</span><textarea name="message" aria-label={strings.formMessage} placeholder={strings.formMessage} maxlength="4000" required rows="6"></textarea></label>
   <div class="company-message-trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Leave empty"/></div>
   <div class="company-message-submit"><button type="submit" disabled>{strings.formSubmit}</button><p>{strings.formNote}</p><p data-inquiry-status role="status" aria-live="polite" aria-atomic="true">{strings.formUnavailable}</p></div>
@@ -39,6 +39,8 @@ document.querySelectorAll<HTMLFormElement>('.company-message').forEach(mountInqu
 .company-message [data-inquiry-status][data-state="success"]::before{content:'✓'}
 .company-message [data-inquiry-status][data-state="error"]::before{content:'!'}
 .company-message .company-message-submit [data-inquiry-status][data-state="error"]{background:#fff5f3;border-color:#edcdc5}
+.company-message-field-error:not([hidden]){display:block;margin-top:6px;color:#9f2929;font-size:13px;line-height:1.5}
+.company-message input[aria-invalid="true"]{border-color:#9f2929}
 .company-message [data-inquiry-status]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @keyframes contact-spin{to{transform:rotate(360deg)}}
 @keyframes contact-feedback{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}

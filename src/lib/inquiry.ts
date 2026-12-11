@@ -1,12 +1,34 @@
+// Match the official form rule in the inquiry Worker.
+const JINXIN_FORM_EMAIL = /^[a-zA-Z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
 interface InquiryMessages {
   sending: string; success: string; error: string; unknown: string;
   unavailable: string; rateLimited: string; quotaExceeded: string;
+  emailRequired: string; emailInvalid: string;
 }
 
 export function mountInquiryForm(form: HTMLFormElement): void {
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const status = form.querySelector<HTMLElement>('[data-inquiry-status]')!;
   const messages: InquiryMessages = JSON.parse(form.dataset.messages || '{}');
+  const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+  const emailError = form.querySelector<HTMLElement>('[data-inquiry-email-error]')!;
+  form.noValidate = true;
+  const emailMessage = () => {
+    const address = email.value.trim();
+    if (!address) return messages.emailRequired;
+    if (address.length > email.maxLength || !JINXIN_FORM_EMAIL.test(address)) return messages.emailInvalid;
+    return '';
+  };
+  const showEmailError = (message: string) => {
+    emailError.textContent = message;
+    emailError.hidden = !message;
+    if (message) email.setAttribute('aria-invalid', 'true');
+    else email.removeAttribute('aria-invalid');
+  };
+  email.addEventListener('input', () => {
+    if (!emailError.hidden) showEmailError(emailMessage());
+  });
   const endpoint = form.dataset.endpoint || '';
   const idleLabel = button.textContent || '';
   let busy = false;
@@ -43,6 +65,13 @@ export function mountInquiryForm(form: HTMLFormElement): void {
     event.preventDefault();
     if (busy) return;
     if (!configured) { report(messages.unavailable, 'error'); return; }
+    const invalidEmail = emailMessage();
+    showEmailError(invalidEmail);
+    if (invalidEmail) {
+      report('', 'idle');
+      email.focus();
+      return;
+    }
     if (!form.reportValidity()) return;
     const values = new FormData(form);
     const content = Object.fromEntries(['name', 'phone', 'email', 'fax', 'message', 'website'].map(key => [key, String(values.get(key) || '').trim()]));
@@ -60,6 +89,7 @@ export function mountInquiryForm(form: HTMLFormElement): void {
     const readOnly = inputs.map(input => input.readOnly);
     inputs.forEach(input => { input.readOnly = true; });
     report(messages.sending, 'pending');
+    let focusEmail = false;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 30000);
     try {
@@ -75,6 +105,10 @@ export function mountInquiryForm(form: HTMLFormElement): void {
         previousContent = '';
         submissionId = '';
         report(messages.success, 'success');
+      } else if (result.code === 'invalid_email') {
+        report('', 'idle');
+        showEmailError(emailMessage() || messages.emailInvalid);
+        focusEmail = true;
       } else {
         const message = result.code === 'send_unknown' ? messages.unknown :
           result.code === 'send_quota_exceeded' ? messages.quotaExceeded :
@@ -90,6 +124,7 @@ export function mountInquiryForm(form: HTMLFormElement): void {
       button.textContent = idleLabel;
       form.removeAttribute('aria-busy');
       inputs.forEach((input, index) => { input.readOnly = readOnly[index]; });
+      if (focusEmail) email.focus();
     }
   });
 
