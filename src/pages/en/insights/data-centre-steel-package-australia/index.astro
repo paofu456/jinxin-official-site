@@ -1,0 +1,334 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { entityIds } from '../../../../lib/schema';
+
+const title = 'Data centre construction in Australia: steel package decisions that shape programme | GSIN Insights';
+const description = 'Data centre construction in Australia has a 23 GW announced pipeline, but only part is near build. What project teams should settle in the steel package before design freeze, RFQ and approval.';
+const canonical = 'https://www.szgsin.com/en/insights/data-centre-steel-package-australia/';
+const published = '2026-12-14';
+const modified = '2026-12-14';
+
+const faqs = [
+  {
+    q: 'Is a data centre in Australia usually a steel structure?',
+    a: 'Often, but not always. The structural system depends on the site, height, column grid, floor loads, fire strategy and the Engineer of Record’s design. Steel suits long spans and rapid erection, but the material choice is project-specific.'
+  },
+  {
+    q: 'What is the latest evidence on Australia’s data centre pipeline?',
+    a: 'Commonwealth Bank estimated in October 2026 that about 23 GW had been announced. Around 3.6 GW was under construction or being expanded, 2 GW had approval or was in pre-construction, and 76 per cent remained in planning or earlier.'
+  },
+  {
+    q: 'Why does the steel package matter if IT equipment is most of the cost?',
+    a: 'The RBA puts building construction at about a quarter of data centre activity, with fit-out at three-quarters. The steel package is a minority of capital cost but can control the critical path through long spans, heavy plant, service openings and electrical and cooling interfaces.'
+  },
+  {
+    q: 'When should a data centre steel design be frozen?',
+    a: 'Before fabrication release, not merely before tender. Fix the grid, loads, fire strategy, penetrations, roof plant, connection responsibility, coating and inspection regime early enough for the Engineer of Record and certifier. Do not cut steel against an unresolved design.'
+  },
+  {
+    q: 'Does a prefabricated construction certificate remove the need for project approval?',
+    a: 'No. The ABCB consulted on a proposed voluntary manufacturer certification scheme, which closed on 15 September 2026. It would assess systems and processes, not approve a building or replace the certifier, Engineer of Record or project inspection.'
+  },
+  {
+    q: 'Can GSIN fabricate steel for an Australian data centre?',
+    a: 'GSIN’s experience is in China and Southeast Asia, including long-span and high-rise steel. An Australian project still needs project-specific certification and Engineer of Record confirmation, with the NCC edition, evidence, inspection, transport and erection duties agreed before fabrication.'
+  }
+];
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': canonical + '#article',
+      headline: 'Data centre construction in Australia: steel package decisions that shape programme',
+      description,
+      datePublished: published,
+      dateModified: modified,
+      inLanguage: 'en-AU',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      author: {
+        '@type': 'Organization',
+        name: 'GSIN Engineering & Delivery Team',
+        url: 'https://www.szgsin.com/en/about/'
+      },
+      publisher: {
+        '@id': entityIds.organizationId
+      },
+      about: [
+        { '@type': 'Thing', name: 'Data centre construction in Australia' },
+        { '@type': 'Thing', name: 'Long-span steel structures' },
+        { '@type': 'Thing', name: 'Prefabricated steel delivery' }
+      ],
+      keywords: 'data centre construction Australia, data centre steel structure, long-span steel, prefabricated steel, NCC 2025'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.szgsin.com/en/' },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://www.szgsin.com/en/insights/' },
+        { '@type': 'ListItem', position: 3, name: 'Data centre construction in Australia' }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+});
+
+const indicators = [
+  ['Announced capacity', 'About 23 GW', '27 Oct 2026', 'Pipeline, not a commitment.'],
+  ['Under construction or expansion', '3.6 GW', '27 Oct 2026', 'Near-term structural demand.'],
+  ['Approved or pre-construction', '2 GW', '27 Oct 2026', 'Closest to fabrication release.'],
+  ['Planning or earlier', '76%', '27 Oct 2026', 'Layout and timing can change.'],
+  ['Building share of activity', 'About 25%', '9 Nov 2026', 'Fit-out dominates spend.'],
+  ['Forecast investment', 'A$150bn by 2030; A$260bn by mid-2030s', '27 Oct 2026', 'Peak construction FY2028–29.']
+];
+---
+<Layout title={title} description={description} lang="en" alternate="/en/insights/" hreflang={false} showInquiry={false} structuredData={structuredData}>
+  <article class="article">
+    <header class="article-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/en/">Home</a><span aria-hidden="true">/</span>
+          <a href="/en/insights/">Insights</a><span aria-hidden="true">/</span>
+          <span>Data centre steel package</span>
+        </nav>
+        <p class="kicker">PROJECT DELIVERY · DATA CENTRES</p>
+        <h1>Data centre construction in Australia: the steel package decisions that shape programme</h1>
+        <p class="standfirst">The Australian data centre pipeline is large, but much of it is not yet ready to build. For a project team, the useful question is not how many gigawatts have been announced. It is which structural, fire and interface decisions must be closed before steel can be released to fabrication.</p>
+        <dl class="meta">
+          <div><dt>Published</dt><dd><time datetime={published}>14 December 2026</time></dd></div>
+          <div><dt>Last reviewed</dt><dd><time datetime={modified}>14 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+          <div><dt>Author</dt><dd>GSIN Engineering &amp; Delivery Team</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap article-body">
+      <aside class="toc" aria-labelledby="toc-title">
+        <p id="toc-title">On this page</p>
+        <ol>
+          <li><a href="#short-answer">Short answer</a></li>
+          <li><a href="#market-signals">What the pipeline shows</a></li>
+          <li><a href="#schedule-risk">Why steel controls programme</a></li>
+          <li><a href="#regulatory-baseline">Regulatory checks</a></li>
+          <li><a href="#design-freeze">What to fix before freeze</a></li>
+          <li><a href="#rfq">What the RFQ should require</a></li>
+          <li><a href="#assurance-file">Approval and assurance file</a></li>
+          <li><a href="#faq">Questions and answers</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <section id="short-answer" class="answer" aria-labelledby="short-answer-title">
+          <h2 id="short-answer-title">Short answer</h2>
+          <p>Australia had about <strong>23 GW</strong> of announced data centre capacity in October 2026, but only <strong>3.6 GW</strong> was under construction or being expanded and a further <strong>2 GW</strong> had approval or was in pre-construction. Plan the steel package around staged release gates, not the headline pipeline. Building work is roughly a quarter to 30 per cent of project cost; long spans, roof plant and services interfaces can still control the programme.</p>
+        </section>
+
+        <section id="market-signals" aria-labelledby="market-signals-title">
+          <h2 id="market-signals-title">What does the latest Australian pipeline actually show?</h2>
+          <p>The pipeline is real, but most is not ready for a steel order. Commonwealth Bank estimated about 23 GW announced in October 2026, with 3.6 GW under construction or expansion and 2 GW approved or in pre-construction. The remaining 76 per cent was in planning or earlier.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Australian data centre indicators. Sources: RBA, <em>Data Centre Investment in Australia</em>, 9 November 2026; CBA, <em>Australia’s data centre pipeline growing to $260bn in a decade</em>, 27 October 2026. National and partly scenario-based figures; reconfirm project scope and timing before tender.</caption>
+              <thead>
+                <tr><th scope="col">Indicator</th><th scope="col">Published figure</th><th scope="col">As at</th><th scope="col">Project-team reading</th></tr>
+              </thead>
+              <tbody>
+                {indicators.map(([indicator, figure, date, reading]) => (
+                  <tr><th scope="row">{indicator}</th><td>{figure}</td><td>{date}</td><td>{reading}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p>Commonwealth Bank’s central case is a feasible 7 GW addition, taking total rated capacity to about 9.2 GW by the mid-2030s. It forecasts A$150 billion of investment by 2030 and A$260 billion by the mid-2030s, with construction peaking in FY2028 and FY2029. These are forecasts, not commitments.</p>
+          <p>The RBA adds a cost distinction: investment has grown about ten-fold over three years, but the building is only about a quarter of activity. Fit-out is about three-quarters, with much equipment imported. The steel package is therefore smaller than the headline number, yet can remain schedule-critical.</p>
+        </section>
+
+        <section id="schedule-risk" aria-labelledby="schedule-risk-title">
+          <h2 id="schedule-risk-title">Why does the steel package control programme even when it is a minority of cost?</h2>
+          <p>Because the structure releases roof, façade, plant, electrical rooms, cooling and commissioning. A data centre is not a simple warehouse even when it resembles one. It must carry heavy equipment, large openings, cable routes, roof plant and future rack-density changes. Any unresolved interface can stop fabrication release.</p>
+
+          <h3>Three schedule effects are easy to underestimate</h3>
+          <ul class="key-list">
+            <li><strong>Long spans change the member, not just the grid.</strong> A column-free data hall reduces internal obstructions, but increases member depth, connection demands, deflection control, fire protection and transport constraints. Test the span with the structural engineer; do not infer it from the architectural layout.</li>
+            <li><strong>Services set the geometry.</strong> Cooling pipework, busway, cable trays, risers and roof plant need reserved zones. Coordinate them before shop drawings, or the steel package absorbs late changes.</li>
+            <li><strong>Fire strategy affects fabrication.</strong> Fire resistance, protection method and penetration details determine whether members are exposed, coated or boarded. Resolve these before coating and connection details are frozen.</li>
+          </ul>
+
+          <p>An integrated design–manufacture–install team can test whether a design decision is buildable while detailing connections, planning factory work and sequencing erection. GSIN applies that discipline to long-span, high-rise and prefabricated steel projects in China and Southeast Asia. See the <a href="/en/projects/">GSIN project record</a>. On an Australian project, the design remains subject to the Engineer of Record and certifier.</p>
+        </section>
+
+        <section id="regulatory-baseline" aria-labelledby="regulatory-baseline-title">
+          <h2 id="regulatory-baseline-title">Which regulatory checks apply to a data centre steel structure in Australia?</h2>
+          <p>Start with the NCC edition governing approval, then confirm project-specific fire, structural and evidence requirements. NCC 2025 was published on 1 May 2026. Victoria, WA and the ACT adopted it then; NSW, Queensland, SA and Tasmania are listed for 1 May 2027. The ABCB page lists no NT adoption date.</p>
+          <p>For a data centre, confirm the building classification, structural fire resistance, compartmentation, maintenance access, roof and floor loading, wind and seismic actions, and evidence for any performance solution. The certifier should confirm the classification, not the facility’s marketing description.</p>
+          <p>The ABCB also consulted on a proposed <em>National Voluntary Certification Scheme for Manufacturers of Prefabricated Construction</em>, which closed on 15 September 2026. It would review a manufacturer’s systems and processes, not certify each building. Until the ABCB confirms a final framework and commencement, a scheme claim is not a substitute for project approval.</p>
+          <p class="note">GSIN’s project experience is in China and Southeast Asia. Australian projects require project-specific certification and Engineer of Record confirmation, including confirmation of the applicable NCC edition and the evidence and witness regime.</p>
+        </section>
+
+        <section id="design-freeze" aria-labelledby="design-freeze-title">
+          <h2 id="design-freeze-title">What must be fixed before a data centre steel design is frozen?</h2>
+          <p>Before fabrication release, fix the design basis, geometry, fire strategy and interface ownership. These are not clarifications to settle after award; they determine whether shop drawings can be released and whether the certifier can assess the design without holding up steel.</p>
+
+          <ol class="step-list">
+            <li><strong>Design basis schedule:</strong> permanent and construction loads, roof plant, equipment loads, wind, seismic and thermal actions, vibration criteria, deflection limits, corrosion category and design life.</li>
+            <li><strong>Frozen structural grid:</strong> column lines, primary spans, floor and roof openings, riser zones, plant zones, future expansion joints and the location of heavy equipment.</li>
+            <li><strong>Connection responsibility:</strong> who designs the connections, to which standard, who checks them and how connection design is shown on the shop drawings.</li>
+            <li><strong>Fire and coating strategy:</strong> required fire resistance, protection method, surface preparation, coating system, dry film thickness and inspection evidence.</li>
+            <li><strong>Interface register:</strong> steel-to-foundation, steel-to-cladding, steel-to-roof, steel-to-services, equipment supports, penetration framing and temporary erection works.</li>
+            <li><strong>Fabrication release gate:</strong> the drawings, calculations, approvals and hold points that must be closed before material is cut or members are painted.</li>
+          </ol>
+        </section>
+
+        <section id="rfq" aria-labelledby="rfq-title">
+          <h2 id="rfq-title">What should an Australian RFQ require from a prefabricated steel supplier?</h2>
+          <p>An RFQ should make the technical and commercial scope comparable, not just ask for a rate per tonne. Steel tonnage is a weak basis for comparing data centre packages because the value sits in engineering, connections, coatings, inspection, packing, transport and site support.</p>
+
+          <h3>Write these items into the RFQ</h3>
+          <ul class="check-list">
+            <li>Building use, location, column grid, spans, height, floor and roof loads, and tender design criteria.</li>
+            <li>Required NCC edition and approval route, certifier evidence and performance-solution requirements.</li>
+            <li>Fire resistance, corrosion category, coating system, deflection and vibration criteria, and tolerance requirements.</li>
+            <li>Connection design responsibility and the approval workflow between fabricator, Engineer of Record, head contractor and certifier.</li>
+            <li>BIM and drawing standards, review periods, revision control and design-freeze definition.</li>
+            <li>Inspection and test plan, witness points, non-destructive testing, trial assembly and third-party inspection rights.</li>
+            <li>Origin, traceability, heat numbers, mill certificates, welding procedures and welder qualifications.</li>
+            <li>Protection, packing, marking, shipping limits, site access, lifting, temporary stability and erection responsibility.</li>
+            <li>Price validity, currency, freight, duty, tariff responsibility, payment milestones and scope-change treatment.</li>
+          </ul>
+        </section>
+
+        <section id="assurance-file" aria-labelledby="assurance-file-title">
+          <h2 id="assurance-file-title">What should the approval and assurance file contain?</h2>
+          <p>The file should let the certifier and Engineer of Record trace every structural decision from design basis to installed member. Certificates without a drawing and inspection trail are not enough.</p>
+
+          <ul class="key-list">
+            <li><strong>Design evidence:</strong> structural calculations, design criteria, connection calculations, performance solutions and Engineer of Record review records.</li>
+            <li><strong>Approval evidence:</strong> approved drawings, fire strategy, coating specification, penetration details and any conditions imposed by the certifier.</li>
+            <li><strong>Fabrication evidence:</strong> shop drawings, material certificates with heat numbers, welding procedures, welder qualifications, dimensional inspection and non-destructive testing records.</li>
+            <li><strong>Protection evidence:</strong> surface preparation records, coating batch data, dry film thickness readings and repair records.</li>
+            <li><strong>Delivery evidence:</strong> packing lists, member marking, transport limits, lifting plans, erection methodology and temporary works checks.</li>
+            <li><strong>Close-out evidence:</strong> as-built revisions, inspection and test plan sign-offs, non-conformance reports and final O&amp;M information for the structure.</li>
+          </ul>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions project teams ask</h2>
+          <div class="faq">
+            {faqs.map((f) => (
+              <div class="faq-item">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources and further reading</h2>
+          <ol class="sources">
+            <li>Reserve Bank of Australia, <a href="https://www.rba.gov.au/publications/insights/australian-economy/2026/data-centre-investment-in-australia.html" rel="nofollow noopener" target="_blank">Data Centre Investment in Australia</a>, Insight 2026-11, 9 November 2026.</li>
+            <li>Commonwealth Bank of Australia, <a href="https://www.commbank.com.au/articles/newsroom/2026/10/data-centre-pipeline-260bn-decade-cba.html" rel="nofollow noopener" target="_blank">Australia’s data centre pipeline growing to $260bn in a decade: CBA</a>, 27 October 2026.</li>
+            <li>Australian Building Codes Board, <a href="https://ncc.abcb.gov.au/ncc-2025/ncc-2025-state-and-territory-adoption-information" rel="nofollow noopener" target="_blank">NCC 2025 state and territory adoption information</a>, published 1 May 2026.</li>
+            <li>Australian Building Codes Board, <a href="https://www.abcb.gov.au/news/2026/consultation-open-national-voluntary-certification-scheme-manufacturers-prefabricated-construction" rel="nofollow noopener" target="_blank">Consultation open: National Voluntary Certification Scheme for Manufacturers of Prefabricated Construction</a>, opened 15 July 2026 and closed 15 September 2026.</li>
+          </ol>
+          <p class="note">Publicly available material as at 14 December 2026. This is general information, not project advice. Code application, classification, design and certification depend on the project, approval date and jurisdiction.</p>
+        </section>
+
+        <section class="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next in this series</h2>
+          <ul>
+            <li><a href="/en/insights/ncc-2025-prefabricated-steel/">NCC 2025 for prefabricated steel: what changes, and what to document</a></li>
+            <li><a href="/en/insights/#programme">Australia’s prefabricated construction certification scheme: what manufacturers and buyers should prepare</a></li>
+          </ul>
+          <p>Have an Australian data centre or long-span project? Send the location, grid or span, height, loads, target programme and approval route. We will outline what is needed for a technical review.</p>
+          <a class="button" href="/en/contact/">Start a technical conversation</a>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article{background:#fff}
+  .article-head{background:#f4f7f6;border-bottom:1px solid var(--line);padding:74px 0 46px}
+  .crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:34px}
+  .crumbs a{color:var(--muted)}
+  .crumbs a:hover{color:var(--green)}
+  .kicker{font-size:11px;letter-spacing:.2em;color:var(--green);margin:0 0 16px}
+  .article-head h1{font-size:clamp(30px,3.6vw,50px);line-height:1.28;font-weight:500;margin:0;max-width:940px;letter-spacing:.01em}
+  .standfirst{font-size:18px;line-height:1.85;color:#41544b;max-width:840px;margin:24px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:14px 44px;margin:34px 0 0;padding-top:22px;border-top:1px solid #d9e2dc}
+  .meta div{display:flex;flex-direction:column;gap:4px}
+  .meta dt{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .meta dd{font-size:13px;color:var(--ink);margin:0}
+  .article-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;padding:56px 0 90px;align-items:start}
+  .toc{position:sticky;top:96px}
+  .toc p{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:0 0 14px;text-transform:uppercase}
+  .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .toc li{border-bottom:0}
+  .toc a{display:block;padding:7px 0 7px 16px;font-size:13px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px}
+  .toc a:hover{color:var(--green);border-left-color:var(--green)}
+  .prose{max-width:820px;min-width:0;font-size:16px;line-height:1.9;color:#2c3733}
+  .prose section{margin-bottom:52px;scroll-margin-top:90px}
+  .prose h2{font-size:clamp(24px,2.3vw,32px);font-weight:500;line-height:1.4;margin:0 0 20px;color:var(--ink);letter-spacing:.01em}
+  .prose h3{font-size:18px;font-weight:600;line-height:1.6;margin:32px 0 12px;color:var(--ink)}
+  .prose p{margin:0 0 18px}
+  .prose a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+  .answer{background:#f4f7f6;border-left:3px solid var(--green);padding:30px 32px 14px;border-radius:2px}
+  .answer h2{margin-top:0}
+  .answer p{font-size:16.5px;color:#25322c}
+  .prose .key-list,.prose .check-list{display:block;list-style:none;margin:0 0 20px;padding:0}
+  .prose .key-list>li,.prose .check-list>li{position:relative;padding:0 0 0 26px;margin-bottom:14px;line-height:1.85;border:0;display:block}
+  .prose .key-list>li:before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--green);border-radius:50%}
+  .prose .check-list>li:before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-size:14px}
+  .step-list{margin:0 0 20px;padding-left:22px}
+  .step-list li{margin-bottom:14px;line-height:1.85}
+  .note{font-size:14px;line-height:1.8;color:#5b6b63;background:#f8faf9;border:1px solid var(--line);padding:16px 18px;margin:22px 0 0}
+  .table-wrap{overflow-x:auto;margin:26px 0 26px;border:1px solid var(--line)}
+  .prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+  .prose caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);background:#fafbfa}
+  .prose th,.prose td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .prose thead th{background:#f4f7f6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#42544b;font-weight:600}
+  .prose tbody th{font-weight:500;color:var(--ink)}
+  .prose tbody tr:last-child th,.prose tbody tr:last-child td{border-bottom:0}
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);padding:24px 0 6px}
+  .faq-item h3{margin:0 0 10px;font-size:17.5px;line-height:1.6}
+  .faq-item p{font-size:15.5px;color:#3a4741}
+  .sources{font-size:14px;line-height:1.8;color:#4a5750;padding-left:20px;margin:0 0 20px}
+  .sources li{margin-bottom:10px}
+  .next{border-top:2px solid var(--ink);padding-top:26px}
+  .next ul{padding-left:20px;margin:0 0 18px}
+  .next li{margin-bottom:10px}
+  .next .button{margin-top:6px}
+  @media(max-width:1000px){
+    .article-body{grid-template-columns:minmax(0,1fr);gap:0}
+    .toc{position:static;margin-bottom:38px;border:1px solid var(--line);padding:20px 22px}
+    .toc ol{border-left:0}
+    .toc a{padding-left:0}
+  }
+  @media(max-width:700px){
+    .article-head{padding:40px 0 32px}
+    .crumbs{margin-bottom:22px;font-size:11.5px}
+    .article-head h1{font-size:29px;line-height:1.32}
+    .standfirst{font-size:16px;line-height:1.78}
+    .meta{gap:12px 28px}
+    .article-body{padding:36px 0 60px}
+    .prose{font-size:15.5px;line-height:1.85}
+    .answer{padding:22px 20px 8px}
+    .prose th,.prose td{padding:11px 12px;font-size:13px}
+    .prose table{min-width:640px}
+  }
+</style>
