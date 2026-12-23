@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import ContentHeading from '../ContentHeading.astro';
 import newsZh from '../../data/news-catalog.json';
 import thumbnailData from '../../data/news-thumbnails.json';
+import { getNewsCatalog } from '../../lib/catalog';
 import { t, type Locale } from '../../i18n/ui';
 import { getCompany } from '../../i18n/ui';
 type NewsRecordItem=typeof newsZh[number];
@@ -18,9 +19,12 @@ const newsHref=(n:NewsRecordItem)=>lang==='en'?'/en'+n.path:n.path;
 const featured=page.currentPage===1?items.slice(0,3):[];
 const listed=page.currentPage===1?items.slice(3):items;
 const pageHref=(i:number)=>lang==='en'?(i===1?'/en/news/':`/en/news/${i}/`):(i===1?'/news/':`/news/${i}/`);
+const otherLastPage=Math.ceil(getNewsCatalog(lang==='en'?'zh':'en').length/page.size);
+const hasAlternatePage=page.currentPage<=otherLastPage;
+const alternatePage=hasAlternatePage?(lang==='en'?(page.currentPage===1?'/news/':`/news/${page.currentPage}/`):(page.currentPage===1?'/en/news/':`/en/news/${page.currentPage}/`)):(lang==='en'?'/news/':'/en/news/');
 const title=`${strings.headingTitle}${page.currentPage>1?strings.pageTitleSuffix(page.currentPage):''} | ${lang==='en'?company.shortName:'金鑫绿建'}`;
 ---
-<Layout title={title} description={strings.listDescription} showInquiry={false} lang={lang}>
+<Layout title={title} description={strings.listDescription} showInquiry={false} lang={lang} alternate={alternatePage} hreflang={hasAlternatePage?alternatePage:false}>
 <ContentHeading title={strings.headingTitle} description={strings.headingDescription} variant="news" lang={lang}/>
 <section class="wrap newsroom">
  {featured.length>0&&<section aria-labelledby="featured-news-title"><div class="news-section-heading"><h2 id="featured-news-title">{strings.featuredHeading}</h2><span>{strings.featuredEyebrow}</span></div><div class="news-highlights">{featured.map(n=><a class="news-highlight" href={newsHref(n)}><div class="news-highlight-image"><img src={thumbnails[n.image]?.small||n.image} srcset={thumbnails[n.image]?`${thumbnails[n.image].small} 480w, ${thumbnails[n.image].large} 960w`:undefined} sizes="(max-width:800px) calc(100vw - 40px), (max-width:1440px) calc((100vw - 104px)/3), 445px" alt={n.title} width="960" height="600" loading="lazy"/></div><div class="news-highlight-copy"><time datetime={n.date}>{n.date}</time><h3>{n.title}</h3><p>{n.summary}</p><span>{strings.readMore}</span></div></a>)}</div></section>}

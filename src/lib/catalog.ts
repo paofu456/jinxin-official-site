@@ -31,7 +31,9 @@ export function getProjectCatalog(lang: Locale = "zh"): LocalizedProject[] {
 export function getNewsCatalog(lang: Locale = "zh"): NewsRecordItem[] {
   if (lang === "zh") return newsZh;
   const map = newsEnMap as Record<string, Pick<NewsRecordItem, "title" | "summary" | "bodyHtml">>;
-  return newsZh.map(n => ({ ...n, ...(map[n.path] ?? {}) }));
+  return newsZh
+    .filter(n => !(n.path.startsWith("/news/") && !map[n.path]))
+    .map(n => ({ ...n, ...(map[n.path] ?? {}) }));
 }
 
 /** English URL for a catalog record: translated detail page when available, otherwise the English-framed archive page. */
