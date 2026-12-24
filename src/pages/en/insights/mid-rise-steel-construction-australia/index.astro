@@ -1,0 +1,342 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { entityIds } from '../../../../lib/schema';
+
+const title = 'Mid-rise steel construction in Australia: housing targets, cost and release gates | GSIN Insights';
+const description = 'Australia’s 1.2 million-home target is projected for December 2030. For mid-rise steel construction in Australia, here are the approval, cost and delivery gates to settle before RFQ.';
+const canonical = 'https://www.szgsin.com/en/insights/mid-rise-steel-construction-australia/';
+const published = '2026-12-24';
+const modified = '2026-12-24';
+
+const faqs = [
+  {
+    q: 'What is Australia’s current housing target and projected completion date?',
+    a: 'The National Housing Accord target is 1.2 million homes over five years from 1 July 2024. On 27 November 2026, the National Housing Supply and Affordability Council maintained its estimate of December quarter 2030. State dates vary and are not project forecasts.'
+  },
+  {
+    q: 'Does Australia’s housing target make steel the preferred mid-rise structure?',
+    a: 'No. The target describes demand pressure, not a site-specific solution. Compare steel, concrete and hybrid options on the same brief, approval route, fire and acoustic criteria, programme and evidence obligations.'
+  },
+  {
+    q: 'Is “mid-rise” a formal building classification in Australia?',
+    a: 'No. Confirm the building classification, effective height, rise in storeys and performance requirements under the applicable National Construction Code edition and state rules with the certifier and Engineer of Record.'
+  },
+  {
+    q: 'What approval risk most often affects prefabricated or mid-rise steel?',
+    a: 'Unclear responsibility is a recurring risk. Name who designs, checks, inspects and certifies connections, fire protection, acoustics, façade support, services, lifting, temporary works and installation before shop drawings are released.'
+  },
+  {
+    q: 'Can a generic construction price index replace an Australian steel quote?',
+    a: 'No. Use indices to test movement, then quote a common scope including grade, fabrication, connections, coating, testing, freight, currency, tariff classification, duties, GST and installation.'
+  },
+  {
+    q: 'Can GSIN’s overseas project experience establish Australian compliance?',
+    a: 'No. GSIN’s experience is in China and Southeast Asia. Australian projects require project-specific certification and Engineer of Record confirmation; overseas work does not establish Australian qualifications, capacity or certification.'
+  }
+];
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': canonical + '#article',
+      headline: 'Mid-rise steel construction in Australia: housing targets, cost and release gates',
+      description,
+      datePublished: published,
+      dateModified: modified,
+      inLanguage: 'en-AU',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      author: {
+        '@type': 'Organization',
+        name: 'GSIN Engineering & Delivery Team',
+        url: 'https://www.szgsin.com/en/about/'
+      },
+      publisher: {
+        '@id': entityIds.organizationId
+      },
+      about: [
+        { '@type': 'Thing', name: 'Mid-rise steel construction in Australia' },
+        { '@type': 'Thing', name: 'National Housing Accord housing targets' },
+        { '@type': 'Thing', name: 'Steel package approvals, cost and delivery planning' }
+      ],
+      keywords: 'mid-rise steel construction Australia, Australian housing targets, steel framing apartments Australia, prefabricated steel housing, NCC 2025, Engineer of Record, steel package RFQ'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.szgsin.com/en/' },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://www.szgsin.com/en/insights/' },
+        { '@type': 'ListItem', position: 3, name: 'Mid-rise steel construction in Australia' }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+});
+---
+<Layout title={title} description={description} lang="en" alternate="/en/insights/" hreflang={false} showInquiry={false} structuredData={structuredData}>
+  <article class="article">
+    <header class="article-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/en/">Home</a><span aria-hidden="true">/</span>
+          <a href="/en/insights/">Insights</a><span aria-hidden="true">/</span>
+          <span>Mid-rise steel construction in Australia</span>
+        </nav>
+        <p class="kicker">HOUSING · MID-RISE STEEL · PROJECT DELIVERY</p>
+        <h1>Mid-rise steel construction in Australia: housing targets, cost and release gates</h1>
+        <p class="standfirst">Australia’s housing pipeline is stronger, but the national target is still tracked beyond its original five-year window. For a mid-rise steel project, the practical question is not whether demand exists; it is how approval evidence, landed cost and fabrication release are aligned before the programme starts.</p>
+        <dl class="meta">
+          <div><dt>Published</dt><dd><time datetime={published}>24 December 2026</time></dd></div>
+          <div><dt>Last reviewed</dt><dd><time datetime={modified}>24 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+          <div><dt>Author</dt><dd>GSIN Engineering &amp; Delivery Team</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap article-body">
+      <aside class="toc" aria-labelledby="toc-title">
+        <p id="toc-title">On this page</p>
+        <ol>
+          <li><a href="#short-answer">Direct answer</a></li>
+          <li><a href="#key-facts">Key facts</a></li>
+          <li><a href="#housing-pipeline">Housing pipeline</a></li>
+          <li><a href="#steel-option">Steel option</a></li>
+          <li><a href="#ncc-and-approvals">NCC and approvals</a></li>
+          <li><a href="#cost-and-rfq">Cost and RFQ</a></li>
+          <li><a href="#delivery-gates">Delivery gates</a></li>
+          <li><a href="#faq">Questions and answers</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <section id="short-answer" class="answer" aria-labelledby="short-answer-title">
+          <h2 id="short-answer-title">Direct answer</h2>
+          <p>As at 24 December 2026, Australia’s 1.2 million-home National Housing Accord target remains projected for the December quarter of 2030, according to the National Housing Supply and Affordability Council’s 27 November 2026 report. The delay alone does not justify a faster mid-rise steel programme. Compare steel, concrete and hybrid options after confirming jurisdiction, code edition, certification route, connection responsibility, landed cost and the design-freeze-to-installation plan with the Engineer of Record.</p>
+        </section>
+
+        <section id="key-facts" aria-labelledby="key-facts-title">
+          <h2 id="key-facts-title">Key facts for mid-rise steel construction in Australia</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>National pipeline and cost indicators from the National Housing Supply and Affordability Council (27 November 2026) and Australian Bureau of Statistics (8 December 2026). These are not a project forecast; confirm the local pipeline and code requirements before commitment.</caption>
+              <thead>
+                <tr><th scope="col">Indicator</th><th scope="col">Period</th><th scope="col">Verified figure</th><th scope="col">Project implication</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">National Housing Accord target</th><td>From 1 July 2024</td><td>1.2 million homes over five years; estimated completion December quarter 2030.</td><td>National totals do not set a local project pipeline.</td></tr>
+                <tr><th scope="row">Homes completed</th><td>Accord start to June quarter 2026</td><td>About 356,000 homes, 30% of the target, across 8 of 20 quarters.</td><td>Pipeline activity does not confirm site-ready demand.</td></tr>
+                <tr><th scope="row">Target approved to date</th><td>September quarter 2026 data</td><td>37% of the national target.</td><td>Approval can precede finance, detailed design and site conditions.</td></tr>
+                <tr><th scope="row">Pipeline momentum</th><td>Comparisons with June quarter 2024</td><td>Quarterly approvals up 27%; quarterly commencements up 26%.</td><td>Prepare capacity and evidence ahead of award.</td></tr>
+                <tr><th scope="row">Dwellings under construction</th><td>June quarter 2026</td><td>Record high of 249,000 dwellings.</td><td>Delivery risk shifts to design and interface control.</td></tr>
+                <tr><th scope="row">Detached-house cost and time</th><td>September quarter 2026 versus June quarter 2024</td><td>Nominal cost up 7.3%, real cost down 0.2%; average build time 19% faster comparing 2025–26 with 2023–24.</td><td>Detached-house averages do not transfer automatically to higher density.</td></tr>
+                <tr><th scope="row">Latest monthly approvals</th><td>October 2026, seasonally adjusted</td><td>17,336 dwellings, down 1.1% monthly and up 5.1% yearly; private dwellings excluding houses fell 9.2% to 5,970.</td><td>Use the relevant jurisdiction and product mix.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>State and territory progress from the National Housing Supply and Affordability Council (27 November 2026). Completion dates are estimates, not approvals or contractual dates. Confirm local targets and planning pathways before commitment.</caption>
+              <thead>
+                <tr><th scope="col">Jurisdiction</th><th scope="col">Share of target approved to date</th><th scope="col">Share of target built to date</th><th scope="col">Expected Accord completion</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">New South Wales</th><td>31%</td><td>24%</td><td>December 2031</td></tr>
+                <tr><th scope="row">Victoria</th><td>41%</td><td>37%</td><td>December 2029</td></tr>
+                <tr><th scope="row">Queensland</th><td>40%</td><td>28%</td><td>March 2031</td></tr>
+                <tr><th scope="row">South Australia</th><td>41%</td><td>32%</td><td>June 2031</td></tr>
+                <tr><th scope="row">Western Australia</th><td>43%</td><td>33%</td><td>September 2030</td></tr>
+                <tr><th scope="row">Tasmania</th><td>22%</td><td>19%</td><td>December 2033</td></tr>
+                <tr><th scope="row">Northern Territory</th><td>16%</td><td>11%</td><td>After 2034</td></tr>
+                <tr><th scope="row">Australian Capital Territory</th><td>37%</td><td>37%</td><td>December 2029</td></tr>
+                <tr><th scope="row">Australia</th><td>37%</td><td>30%</td><td>December 2030</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="housing-pipeline" aria-labelledby="housing-pipeline-title">
+          <h2 id="housing-pipeline-title">What does Australia’s housing pipeline show at the end of 2026?</h2>
+          <p>It shows a larger pipeline, but not enough to meet the five-year target on current trends. The National Housing Supply and Affordability Council’s 27 November 2026 report says about 356,000 homes were built by the June quarter 2026: 30% of the 1.2 million target, after 8 of 20 quarters.</p>
+          <p>Another 37% of the target had been approved to date. Quarterly approvals were 27% higher than at the Accord’s start, commencements were 26% higher, and a record 249,000 dwellings were under construction in the June quarter 2026. These confirm activity, not that mixed-use or apartment projects can move through finance, approval and installation at the same rate.</p>
+          <p>Federal, state and territory ministers met on 16 October 2026 and supported modern methods of construction, a more consistent building system and enabling infrastructure. They noted the A$2bn Local Infrastructure Fund intended to unlock up to 65,000 homes over the next decade. That supports early preparation of standard details and approval evidence; it does not fund a particular site.</p>
+          <p>The local spread matters more than the national headline. Council estimates range from December 2029 in Victoria and the Australian Capital Territory to December 2033 in Tasmania and after 2034 in the Northern Territory. Start with the state pipeline, planning controls and housing mix.</p>
+        </section>
+
+        <section id="steel-option" aria-labelledby="steel-option-title">
+          <h2 id="steel-option-title">Where can mid-rise steel construction in Australia make a project-level difference?</h2>
+          <p>Mid-rise steel can make a difference when factory fabrication and a lighter structural zone solve a real site or programme constraint. It is not automatically fastest or cheapest. Compare options on the same use, floor plate, grid, services, fire and acoustic criteria, façade, basement interface and approval route.</p>
+          <p>Steel may help repeated residential or build-to-rent projects where foundations and site works proceed during fabrication. It can protect longer spans in mixed-use layouts, or large bays and future fit-out flexibility in commercial and institutional buildings. Those benefits depend on fixing interfaces before release.</p>
+          <p>Price steel, concrete and hybrid systems on the same boundaries, including connections, fire protection, temporary works, testing and rectification. GSIN’s experience is in China and Southeast Asia, including super-high-rise, long-span and prefabricated steel work delivered through design coordination, fabrication and installation; see the <a href="/en/projects/">project experience</a>. It can inform constructability, but does not establish Australian qualifications, capacity, delivery times, performance or certification. Australian work requires project-specific certification and Engineer of Record confirmation.</p>
+        </section>
+
+        <section id="ncc-and-approvals" aria-labelledby="ncc-and-approvals-title">
+          <h2 id="ncc-and-approvals-title">How should NCC modernisation change the approval pack—and what has not changed?</h2>
+          <p>NCC modernisation is a reform programme, not a project exemption. On 16 October 2026, ministers agreed to pursue a more nationally consistent code, simpler use, risk-based compliance and clearer routes for innovative, modular and prefabricated construction. These directions should shape responsibility and repeatable-component evidence; they do not replace the adopted code edition.</p>
+          <p>The Australian Building Codes Board manages the National Construction Code (NCC); jurisdictions set commencement and variations. Before schematic design freezes, confirm the NCC edition, variations, classification, rise in storeys, effective height and approval route with the certifier. Our <a href="/en/insights/ncc-2025-prefabricated-steel/">NCC 2025 guide</a> sets out adoption and documentation.</p>
+          <p>The approval narrative must show the load path and project-specific evidence route: structural criteria, connection responsibility, fire, durability, acoustics, façade interfaces, traceability, welding, bolting, coating, inspection, lifting, temporary works and installation. A future certification pathway is not current approval; see our <a href="/en/insights/prefabricated-construction-certification-australia/">certification guide</a>. Index evidence to physical marks or serials so review and non-conformance closure remain auditable.</p>
+        </section>
+
+        <section id="cost-and-rfq" aria-labelledby="cost-and-rfq-title">
+          <h2 id="cost-and-rfq-title">Which cost and trade checks belong in an Australian steel RFQ?</h2>
+          <p>Use one common-scope schedule that separates the steel supply rate from the cost of making the package compliant, deliverable and installable. The National Housing Supply and Affordability Council’s 27 November 2026 report says higher-density housing costs have faced persistent growth since the Accord began, with fuel and petrochemical disruption adding pressure.</p>
+          <p>ABS September 2026 Producer Price Indexes show house-construction inputs rising 1.0% in the quarter and 3.9% over the year, with raw material, freight and fuel contributing. The release attributes other-metal growth mainly to copper, not steel. Treat it as a construction-cost signal, not a steel index.</p>
+          <p>The Australian Trade Remedies Commission’s official case index includes Case 679 for light-gauge steel stud and track from China, with the page dated 4 December 2026. Check current scope, duties and evidence on the register before relying on a supplier price. Our <a href="/en/insights/fabricated-steel-safeguards-landed-cost-australia/">safeguards guide</a> sets out the landed-cost method.</p>
+          <p>Quote by mark, grade and responsibility: mill product, fabrication, drawings, connection design if nominated, coating, testing, documents, freight, insurance, currency, tariff classification, duties, GST, delivery, unloading, installation and rectification. This compares total cost and risk, not supply rate alone.</p>
+        </section>
+
+        <section id="delivery-gates" aria-labelledby="delivery-gates-title">
+          <h2 id="delivery-gates-title">Which release gates protect programme without bypassing approvals?</h2>
+          <p>Use four gates: concept decision, design freeze, manufacture release and installation release. Each needs a named owner, a document list and a late-change rule, so moving design does not become fabricated material or uncertifiable site work.</p>
+
+          <h3>What should the project team submit for approval?</h3>
+          <ul class="check-list">
+            <li>Classification, jurisdiction, NCC edition, variations and approval route confirmed with the certifier.</li>
+            <li>The structural and fire basis, including effective height, protection, connections, robustness and performance solutions.</li>
+            <li>A responsibility matrix for Engineer of Record, certifier, designer, contractor, fabricator, installer and inspector.</li>
+            <li>System-boundary and interface drawings for foundations, slabs, walls, façades, services and lifting points.</li>
+            <li>Inspection and test plan, hold points, traceability, coating records and non-conformance closeout.</li>
+            <li>Transport, storage, erection, temporary-works and as-built evidence linked to member marks.</li>
+          </ul>
+
+          <h3>What should the RFQ require?</h3>
+          <ul class="check-list">
+            <li>Pricing against the same scope boundary as concrete and hybrid options, including coordination, evidence and exclusions.</li>
+            <li>A responsibility matrix for design inputs, connections, drawings, fabrication, coating, transport, lifting and site connection.</li>
+            <li>Named engineering resources and authority experience; overseas certification is not Australian approval.</li>
+            <li>A fabrication and installation sequence showing long-lead inputs, hold points and latest design-release dates.</li>
+            <li>Costs separated into conversion, materials, compliance, freight, duties, currency, contingency and site work.</li>
+            <li>Document control linking approved drawings, serials, heat records, inspections and dispatch.</li>
+          </ul>
+
+          <h3>What should technical reviewers test?</h3>
+          <ul class="check-list">
+            <li>Does programme improve after foundations, approval, travel and installation dependencies are included?</li>
+            <li>Do connections and tolerances close structural, façade, slab and services interfaces?</li>
+            <li>Are fire, acoustic and durability details buildable and supported by project-specific evidence?</li>
+            <li>Does landed cost include every border measure, test and site responsibility?</li>
+            <li>Does each gate have a dated approval, named owner and change cost?</li>
+            <li>Is overseas experience used for constructability only, leaving Australian compliance to the Engineer of Record and certifier?</li>
+          </ul>
+          <p class="note">Mid-rise steel is most useful when it removes a measurable constraint. If the only benefit is a faster headline rate, test total programme and approval risk before committing.</p>
+        </section>
+
+        <section id="faq" class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions and answers</h2>
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <ol class="sources">
+            <li>National Housing Supply and Affordability Council, <a href="https://nhsac.gov.au/reports-and-submissions/quarterly-report-november-2026" rel="nofollow noopener" target="_blank">Quarterly Report – November 2026</a>, published 27 November 2026.</li>
+            <li>Treasury, <a href="https://treasury.gov.au/media-release/meeting-communique-building-ministers-october-2026" rel="nofollow noopener" target="_blank">Joint Ministerial Meeting communiqué, October 2026</a>, published 16 October 2026.</li>
+            <li>Treasury, <a href="https://treasury.gov.au/policy-topics/housing/accord" rel="nofollow noopener" target="_blank">Delivering the National Housing Accord</a>, accessed 24 December 2026.</li>
+            <li>Australian Bureau of Statistics, <a href="https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/oct-2026" rel="nofollow noopener" target="_blank">Building Approvals, Australia, October 2026</a>, released 8 December 2026.</li>
+            <li>Australian Bureau of Statistics, <a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/producer-price-indexes-australia/sep-2026" rel="nofollow noopener" target="_blank">Producer Price Indexes, Australia, September 2026</a>, released 30 October 2026.</li>
+            <li>Department of Industry, Science and Resources, <a href="https://www.industry.gov.au/australian-trade-remedies-commission/archive-cases-and-electronic-public-record-epr/679" rel="nofollow noopener" target="_blank">Trade Remedies Commission Case 679: Light Gauge Steel Stud and Track from China</a>, dated 4 December 2026.</li>
+          </ol>
+          <p class="note">Last reviewed: <time datetime={modified}>24 December 2026</time>. Publicly available material as at that date. This is general information, not project advice; building classification, code adoption, approval pathway, certification and procurement outcomes depend on the jurisdiction and project.</p>
+        </section>
+
+        <section class="next" aria-labelledby="next-title">
+          <h2 id="next-title">Continue the series</h2>
+          <ul>
+            <li><a href="/en/insights/ncc-2025-prefabricated-steel/">NCC 2025 for prefabricated steel: adoption, documentation and changes</a></li>
+            <li><a href="/en/insights/prefabricated-construction-certification-australia/">Prefabricated construction certification in Australia</a></li>
+            <li><a href="/en/insights/fabricated-steel-safeguards-landed-cost-australia/">Fabricated structural steel safeguards and landed-cost checks</a></li>
+          </ul>
+          <p>Have an Australian steel package to assess? Send the building use, jurisdiction, approval route, approximate area, span or height and target programme, or <a href="/en/contact/">start a technical conversation</a>.</p>
+          <a class="button" href="/en/contact/">Start a technical conversation</a>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article{background:#fff}
+  .article-head{background:#f4f7f6;border-bottom:1px solid var(--line);padding:74px 0 46px}
+  .crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:34px}
+  .crumbs a{color:var(--muted)}
+  .crumbs a:hover{color:var(--green)}
+  .kicker{font-size:11px;letter-spacing:.2em;color:var(--green);margin:0 0 16px}
+  .article-head h1{font-size:clamp(30px,3.6vw,50px);line-height:1.28;font-weight:500;margin:0;max-width:940px;letter-spacing:.01em}
+  .standfirst{font-size:18px;line-height:1.85;color:#41544b;max-width:840px;margin:24px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:14px 44px;margin:34px 0 0;padding-top:22px;border-top:1px solid #d9e2dc}
+  .meta div{display:flex;flex-direction:column;gap:4px}
+  .meta dt{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .meta dd{font-size:13px;color:var(--ink);margin:0}
+  .article-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;padding:56px 0 90px;align-items:start}
+  .toc{position:sticky;top:96px}
+  .toc p{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:0 0 14px;text-transform:uppercase}
+  .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .toc li{border-bottom:0}
+  .toc a{display:block;padding:7px 0 7px 16px;font-size:13px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px}
+  .toc a:hover{color:var(--green);border-left-color:var(--green)}
+  .prose{max-width:820px;min-width:0;font-size:16px;line-height:1.9;color:#2c3733}
+  .prose section{margin-bottom:52px;scroll-margin-top:90px}
+  .prose h2{font-size:clamp(24px,2.3vw,32px);font-weight:500;line-height:1.4;margin:0 0 20px;color:var(--ink);letter-spacing:.01em}
+  .prose h3{font-size:18px;font-weight:600;line-height:1.6;margin:32px 0 12px;color:var(--ink)}
+  .prose p{margin:0 0 18px}
+  .prose a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+  .answer{background:#f4f7f6;border-left:3px solid var(--green);padding:30px 32px 14px;border-radius:2px}
+  .answer h2{margin-top:0}
+  .answer p{font-size:16.5px;color:#25322c}
+  .prose .key-list,.prose .check-list{display:block;list-style:none;margin:0 0 20px;padding:0}
+  .prose .key-list>li,.prose .check-list>li{position:relative;padding:0 0 0 26px;margin-bottom:14px;line-height:1.85;border:0;display:block}
+  .prose .key-list>li:before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--green);border-radius:50%}
+  .prose .check-list>li:before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-size:14px}
+  .step-list{margin:0 0 20px;padding-left:22px}
+  .step-list li{margin-bottom:14px;line-height:1.85}
+  .note{font-size:14px;line-height:1.8;color:#5b6b63;background:#f8faf9;border:1px solid var(--line);padding:16px 18px;margin:22px 0 0}
+  .table-wrap{overflow-x:auto;margin:26px 0 26px;border:1px solid var(--line)}
+  .prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+  .prose caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);background:#fafbfa}
+  .prose th,.prose td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .prose thead th{background:#f4f7f6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#42544b;font-weight:600}
+  .prose tbody th{font-weight:500;color:var(--ink)}
+  .prose tbody tr:last-child th,.prose tbody tr:last-child td{border-bottom:0}
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);padding:24px 0 6px}
+  .faq-item h3{margin:0 0 10px;font-size:17.5px;line-height:1.6}
+  .faq-item p{font-size:15.5px;color:#3a4741}
+  .sources{font-size:14px;line-height:1.8;color:#4a5750;padding-left:20px;margin:0 0 20px}
+  .sources li{margin-bottom:10px}
+  .next{border-top:2px solid var(--ink);padding-top:26px}
+  .next ul{padding-left:20px;margin:0 0 18px}
+  .next li{margin-bottom:10px}
+  .next .button{margin-top:6px}
+  @media(max-width:1000px){
+    .article-body{grid-template-columns:minmax(0,1fr);gap:0}
+    .toc{position:static;margin-bottom:38px;border:1px solid var(--line);padding:20px 22px}
+    .toc ol{border-left:0}
+    .toc a{padding-left:0}
+  }
+  @media(max-width:700px){
+    .article-head{padding:40px 0 32px}
+    .crumbs{margin-bottom:22px;font-size:11.5px}
+    .article-head h1{font-size:29px;line-height:1.32}
+    .standfirst{font-size:16px;line-height:1.78}
+    .meta{gap:12px 28px}
+    .article-body{padding:36px 0 60px}
+    .prose{font-size:15.5px;line-height:1.85}
+    .answer{padding:22px 20px 8px}
+    .prose th,.prose td{padding:11px 12px;font-size:13px}
+    .prose table{min-width:640px}
+  }
+</style>
