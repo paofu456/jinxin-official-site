@@ -1,0 +1,366 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { entityIds } from '../../../../lib/schema';
+
+const title = 'Prefabricated steel design freeze Australia: fabrication release checklist | GSIN Insights';
+const description = 'What must be fixed before prefabricated steel fabrication in Australia: NCC edition, Engineer of Record drawings, connections, interfaces, inspection points and change control.';
+const canonical = 'https://www.szgsin.com/en/insights/prefabricated-steel-design-freeze-australia/';
+const published = '2026-12-28';
+const modified = '2026-12-28';
+
+const faqs = [
+  {
+    q: 'What is a prefabricated steel design freeze?',
+    a: 'A controlled release gate for a defined steel package that fixes the design basis, Engineer of Record drawings, connections, interfaces, shop drawings, inspection, logistics and change authority before fabrication.'
+  },
+  {
+    q: 'Do approval drawings replace shop drawings?',
+    a: 'No. Approval drawings establish the compliance basis; shop drawings translate them into marks, connections, holes, tolerances and fabrication details, and must be checked against approved design and interfaces.'
+  },
+  {
+    q: 'Does the proposed Australian prefabricated construction certification scheme replace project approval?',
+    a: 'No. The Australian Building Codes Board describes the national scheme as voluntary, targeted for around mid-2028 and focused on a manufacturer’s systems. It would not replace the NCC edition, project certification or Engineer of Record.'
+  },
+  {
+    q: 'Can fabrication start before building approval is issued?',
+    a: 'An absent approval is not permission to cut steel. For early or staged works, get written advice from the certifier and Engineer of Record on what may proceed, accepted assumptions and remaining risk.'
+  },
+  {
+    q: 'How should a post-freeze change be handled?',
+    a: 'Use a written change record: hold affected work, assess design and connection effects, confirm inspection and rework, obtain approvals, update affected drawings and serials, then issue a new dated release.'
+  },
+  {
+    q: 'Can GSIN’s overseas experience establish Australian compliance?',
+    a: 'No. GSIN’s experience is in China and Southeast Asia. Australian projects require project-specific certification and Engineer of Record confirmation; overseas work does not establish Australian qualifications, capacity, delivery times or certification.'
+  }
+];
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': canonical + '#article',
+      headline: 'Prefabricated steel design freeze in Australia: what must be released before fabrication',
+      description,
+      datePublished: published,
+      dateModified: modified,
+      inLanguage: 'en-AU',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      author: {
+        '@type': 'Organization',
+        name: 'GSIN Engineering & Delivery Team',
+        url: 'https://www.szgsin.com/en/about/'
+      },
+      publisher: {
+        '@id': entityIds.organizationId
+      },
+      about: [
+        { '@type': 'Thing', name: 'Prefabricated steel design freeze in Australia' },
+        { '@type': 'Thing', name: 'Steel fabrication release and documentation' },
+        { '@type': 'Thing', name: 'Engineer of Record coordination' }
+      ],
+      keywords: 'prefabricated steel design freeze Australia, steel fabrication release, prefabricated steel Australia, NCC 2025, Engineer of Record, steel shop drawings, fabrication inspection'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.szgsin.com/en/' },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://www.szgsin.com/en/insights/' },
+        { '@type': 'ListItem', position: 3, name: 'Prefabricated steel design freeze in Australia' }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]
+});
+---
+<Layout title={title} description={description} lang="en" alternate="/en/insights/" hreflang={false} showInquiry={false} structuredData={structuredData}>
+  <article class="article">
+    <header class="article-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/en/">Home</a><span aria-hidden="true">/</span>
+          <a href="/en/insights/">Insights</a><span aria-hidden="true">/</span>
+          <span>Prefabricated steel design freeze in Australia</span>
+        </nav>
+        <p class="kicker">PROJECT DELIVERY · DESIGN FREEZE · FABRICATION RELEASE</p>
+        <h1>Prefabricated steel design freeze in Australia: what must be released before fabrication</h1>
+        <p class="standfirst">On 21 December 2026, Australia reported 455 major resources and energy projects and $78 billion committed. That is not a steel order: fabrication should wait for a signed design freeze covering code basis, connections, interfaces, drawings, inspection and change authority.</p>
+        <dl class="meta">
+          <div><dt>Published</dt><dd><time datetime={published}>28 December 2026</time></dd></div>
+          <div><dt>Last reviewed</dt><dd><time datetime={modified}>28 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+          <div><dt>Author</dt><dd>GSIN Engineering &amp; Delivery Team</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap article-body">
+      <aside class="toc" aria-labelledby="toc-title">
+        <p id="toc-title">On this page</p>
+        <ol>
+          <li><a href="#short-answer">Direct answer</a></li>
+          <li><a href="#key-facts">Key facts</a></li>
+          <li><a href="#design-freeze">Design freeze</a></li>
+          <li><a href="#release-package">Release package</a></li>
+          <li><a href="#interface-gates">Interface gates</a></li>
+          <li><a href="#approvals-certification">Approvals and certification</a></li>
+          <li><a href="#change-control">Change control</a></li>
+          <li><a href="#rfq-review">RFQ and tender review</a></li>
+          <li><a href="#execution-checklist">Execution checklist</a></li>
+          <li><a href="#gsin-role">GSIN and Australian projects</a></li>
+          <li><a href="#faq">Questions and answers</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </aside>
+
+      <div class="prose">
+        <section id="short-answer" class="answer" aria-labelledby="short-answer-title">
+          <h2 id="short-answer-title">Direct answer</h2>
+          <p>As at 28 December 2026, prefabricated steel should enter fabrication only after a controlled design freeze fixes the applicable National Construction Code edition and approval basis, Engineer of Record design, connections, interfaces, shop drawings, inspection hold points, transport and erection sequence, and change authority. The Australian Building Codes Board’s proposed voluntary certification system is indicatively targeted for mid-2028 and does not replace project approval.</p>
+        </section>
+
+        <section id="key-facts" aria-labelledby="key-facts-title">
+          <h2 id="key-facts-title">Key facts for prefabricated steel fabrication release</h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Published indicators from the sources below. Confirm current code, approval, funding, evidence and commercial position with the certifier, Engineer of Record and project team before releasing fabrication.</caption>
+              <thead>
+                <tr><th scope="col">Indicator</th><th scope="col">Published position</th><th scope="col">Source and date</th><th scope="col">Freeze-gate consequence</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Major projects</th><td>455 projects at 31 October 2026 (432 a year earlier); 75 worth $41 billion advanced or completed; committed value rose 26% to $78 billion.</td><td>Department and ministerial release, 21 December 2026</td><td>Pipeline volume is not project readiness; check investment decision, award and site conditions.</td></tr>
+                <tr><th scope="row">NCC 2025 adoption</th><td>Published 1 May 2026; Victoria in force then, ACT/WA with a 12-month transition; NSW, Queensland, South Australian building and Tasmanian work adopt 1 May 2027; no NT date.</td><td>Australian Building Codes Board, 1 May 2026</td><td>Record the edition tied to jurisdiction and building approval, not tender date.</td></tr>
+                <tr><th scope="row">Steel safeguard inquiry</th><td>Released 27 November 2026; no definitive safeguard across 12 ten-digit codes under heading 7308.</td><td>Productivity Commission, 27 November 2026</td><td>Confirm classification and other duties or trade remedies for the exact goods and origin.</td></tr>
+                <tr><th scope="row">Cost escalation</th><td>Brisbane: 5% in 2026, 7% yearly 2027–29. Gold Coast: 5.5% in 2026, 7.2% in 2027, 7.8% in 2028, 7% in 2029.</td><td>Rider Levett Bucknall via Build Australia, 11 December 2026</td><td>Tie price validity, currency and escalation to the release date.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="design-freeze" aria-labelledby="design-freeze-title">
+          <h2 id="design-freeze-title">What does a prefabricated steel design freeze mean?</h2>
+          <p>A prefabricated steel design freeze is a controlled release gate, not a lock on every detail of the building. It fixes one defined package: design basis, member limits, connection responsibility, interface dimensions and inspection rules.</p>
+          <p>Use Proposed, Hold and Frozen states in a member-level register, each with an owner, dated decision and controlling revision. The 21 December 2026 national pipeline figures do not prove that a given project is funded, approved or ready for steel.</p>
+        </section>
+
+        <section id="release-package" aria-labelledby="release-package-title">
+          <h2 id="release-package-title">What must be released before fabrication?</h2>
+          <p>A fabrication release should contain signed parts covering every issue that can change a member’s geometry, strength, durability or inspection. Agree the package list with the Engineer of Record, certifier and head contractor before ordering.</p>
+          <ul class="check-list">
+            <li><strong>Code and approval basis:</strong> jurisdiction, approval date, NCC edition, variations, classification and any performance solution.</li>
+            <li><strong>Engineer of Record design:</strong> loads, member sizes and grades, stability, connections, fire design, temporary condition and assumptions.</li>
+            <li><strong>Coordinated drawings:</strong> checked shop drawings with member marks, bolt holes, camber, tolerances and revisions.</li>
+            <li><strong>Responsibility matrix:</strong> who designs, checks, approves and fabricates each connection, embed, bracket and temporary support.</li>
+            <li><strong>Materials and fabrication:</strong> grade, traceability, welding procedures, welder qualifications, coating and non-destructive testing.</li>
+            <li><strong>Inspection and test plan:</strong> hold and witness points, release codes, records and non-conformance closeout.</li>
+            <li><strong>Logistics and erection:</strong> transport envelope, lifting points, temporary stability, crane access, sequence and site restrictions.</li>
+            <li><strong>Document control:</strong> transmittals, superseded revisions, issue log and a signed release note linked to every mark.</li>
+          </ul>
+          <p>Separate design, execution and inspection sign-offs. On 8 December 2026, ABC News reported a $935,000 fine after a fatal 2020 roof collapse, finding critical welds were improper and proper welding and testing would have cost $6,320. The court noted other factors may have contributed and was not sentencing the company for design features.</p>
+        </section>
+
+        <section id="interface-gates" aria-labelledby="interface-gates-title">
+          <h2 id="interface-gates-title">Which interfaces must close before shop drawings?</h2>
+          <p>Close every physical and service interface that can move a connection, support point or load before shop drawings are released. “Allow for site tolerance” is not a frozen interface.</p>
+          <ul class="key-list">
+            <li><strong>Foundations:</strong> survey grid, anchors, embedments, grout zone, permitted deviation and installation sequence.</li>
+            <li><strong>Concrete:</strong> slab edges, pour strips, embedded plates, openings and temporary stability.</li>
+            <li><strong>Façade and roof:</strong> brackets, thermal breaks, deflection, drift, roof plant loads and weatherproofing.</li>
+            <li><strong>Services:</strong> plant weights, vibration, clearances, hangers, penetrations, access and replacement routes.</li>
+            <li><strong>Fire, acoustics and site:</strong> protected zones, coatings, seals, barriers, crane standing, transport limits and lifting sequence.</li>
+          </ul>
+          <p>Give every open item an owner and decision date. Hold only the affected member group; do not release it with an assumption.</p>
+        </section>
+
+        <section id="approvals-certification" aria-labelledby="approvals-certification-title">
+          <h2 id="approvals-certification-title">How do Australian approvals and certification change the freeze gate?</h2>
+          <p>Australian approvals set the National Construction Code edition and evidence route; the proposed manufacturer scheme does not replace the Engineer of Record or project approval. Record jurisdiction, approval date, classification and any performance solution first.</p>
+          <p>The Australian Building Codes Board published NCC 2025 on 1 May 2026. Victoria was in force from that date; ACT and WA used a 12-month transition; NSW, Queensland, South Australian building work and Tasmania move on 1 May 2027. The Northern Territory has no announced date. Confirm the edition tied to building approval, not tender date.</p>
+          <p>The ABCB consultation on a National Voluntary Certification Scheme for Manufacturers of Prefabricated Construction ran from 15 July to 15 September 2026, with indicative availability around mid-2028. It would examine a manufacturer’s systems, not approve a building; it is voluntary and not a substitute for project certification.</p>
+          <p>The Productivity Commission’s report no. 115, released on 27 November 2026, found conditions not met for a definitive safeguard across 12 ten-digit codes under heading 7308. Ordinary duties, Goods and Services Tax (GST) and goods-specific measures can still apply. Heading 7308 covers goods prepared for use rather than items needing further cutting, drilling or bending; freeze the import state and obtain written classification.</p>
+          <p>Rider Levett Bucknall’s 11 December 2026 forecast points to further Brisbane and Gold Coast cost growth. Tie price validity, currency and escalation to release; these are forecasts, not guarantees.</p>
+        </section>
+
+        <section id="change-control" aria-labelledby="change-control-title">
+          <h2 id="change-control-title">How should the project control changes after freeze?</h2>
+          <p>A post-freeze change needs a written technical and commercial record before it reaches cutting, welding or coating. Verbal advice or a marked-up email should hold affected work, not authorise it.</p>
+          <ul class="check-list">
+            <li>Record cause, affected marks, drawings, quantity, schedule and cost.</li>
+            <li>Obtain Engineer of Record assessment of strength, connections, fire, coating and inspection.</li>
+            <li>Check whether material is uncut, cut, welded, coated or dispatched; define quarantine, rework or replacement.</li>
+            <li>Lock superseded revisions, update serial, packing and erection records, then reissue a dated release.</li>
+          </ul>
+          <p>For work already in production, obtain written disposition before continuing. A site fit-up request does not become a design change because it arrived before dispatch.</p>
+        </section>
+
+        <section id="rfq-review" aria-labelledby="rfq-review-title">
+          <h2 id="rfq-review-title">What should the RFQ and tender review require?</h2>
+          <p>A request for quotation (RFQ) should compare bidders on the same release evidence and interface responsibility, not a headline steel rate. Provide identical drawing status, hold areas and schedule assumptions.</p>
+          <ul class="check-list">
+            <li>Design-freeze and release gates, sign-offs and minimum notice.</li>
+            <li>Shop-drawing programme, connection responsibility, RFI turnaround and change control.</li>
+            <li>Sample ITP, welding, coating, traceability, witness points and factory access.</li>
+            <li>Transport, lifting, temporary works, erection and head-contractor interfaces.</li>
+            <li>Price validity, currency, escalation, tariff view, inspection and rework costs.</li>
+          </ul>
+          <p>Score technical readiness separately. A low price with unresolved interfaces, omitted testing or open-ended design responsibility transfers risk rather than reducing cost.</p>
+        </section>
+
+        <section id="execution-checklist" aria-labelledby="execution-checklist-title">
+          <h2 id="execution-checklist-title">Execution checklist: approval, RFQ and tender review</h2>
+          <p>Use one checklist so approval, tender and release records describe the same package.</p>
+
+          <h3>Approval submission</h3>
+          <ul class="check-list">
+            <li>Confirm jurisdiction, NCC edition, approval date, classification and variations.</li>
+            <li>List off-site members, connections, temporary conditions, transport limits and lifting points.</li>
+            <li>Name the Engineer of Record, certifier, designer, fabricator, inspector and installer.</li>
+            <li>Record evidence for performance solutions, fire protection, coatings, welding and installation.</li>
+          </ul>
+
+          <h3>RFQ schedule</h3>
+          <ul class="check-list">
+            <li>Provide frozen and hold scope, interface status, freeze date and revision.</li>
+            <li>State inclusions: engineering, shop drawings, connections, testing, coating, packing, shipping, lifting and erection.</li>
+            <li>Require sample transmittals, ITP, traceability, hold-point notices and non-conformance closeout.</li>
+            <li>Ask for assumptions, incoterms, currency, validity, escalation and classification.</li>
+          </ul>
+
+          <h3>Tender review</h3>
+          <ul class="check-list">
+            <li>Equalise bids on scope, evidence and landed-cost basis.</li>
+            <li>Confirm who signs release and approves fabrication changes.</li>
+            <li>Check whether hold points, witness inspections, rework and expedition are priced.</li>
+            <li>Challenge Australian compliance claims based on overseas projects or a future scheme.</li>
+          </ul>
+          <p class="note">A checklist cannot cure an unapproved performance solution, unverified fabrication records or untraceable members.</p>
+        </section>
+
+        <section id="gsin-role" aria-labelledby="gsin-role-title">
+          <h2 id="gsin-role-title">GSIN experience and Australian project scope</h2>
+          <p>Shenzhen GSIN Green Building Co., Ltd.’s (GSIN) experience should be assessed as delivery capability, not Australian compliance. Its project experience is in China and Southeast Asia across super-high-rise, long-span and prefabricated steel, with design coordination, factory fabrication and site installation integrated; see the <a href="/en/projects/">projects</a>.</p>
+          <p>For Australia, the applicable NCC edition, certification and acceptance of records remain project-specific. Local qualifications, capacity, delivery times and certification cannot be assumed from overseas work; the Engineer of Record and certifier must confirm them.</p>
+          <p>Send the building use, jurisdiction, approval route, approximate height or span and programme to <a href="/en/contact/">start a technical conversation</a>, or return to the <a href="/en/insights/">Insights index</a>.</p>
+        </section>
+
+        <section id="faq" class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions and answers</h2>
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <section id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">Sources</h2>
+          <ol class="sources">
+            <li>Department of Industry, Science and Resources, <a href="https://www.industry.gov.au/news/committed-investment-australias-resources-and-energy-major-projects-reaches-4-year-high" rel="nofollow noopener" target="_blank">Committed investment in Australia’s resources and energy major projects reaches a 4-year high</a>, published 21 December 2026.</li>
+            <li>Minister for Industry, Science and Resources, <a href="https://www.minister.industry.gov.au/king/media/investment-surges-major-projects-move-forward-1" rel="nofollow noopener" target="_blank">Investment surges as major projects move forward</a>, published 21 December 2026.</li>
+            <li>Australian Building Codes Board, <a href="https://ncc.abcb.gov.au/ncc-2025/ncc-2025-state-and-territory-adoption-information" rel="nofollow noopener" target="_blank">NCC 2025 state and territory adoption information</a>, published 1 May 2026.</li>
+            <li>Australian Building Codes Board, <a href="https://www.abcb.gov.au/news/2026/consultation-open-national-voluntary-certification-scheme-manufacturers-prefabricated-construction" rel="nofollow noopener" target="_blank">Consultation open: National Voluntary Certification Scheme for Manufacturers of Prefabricated Construction</a>, published 15 July 2026.</li>
+            <li>Productivity Commission, <a href="https://www.pc.gov.au/inquiries-and-research/steel-safeguards/report" rel="nofollow noopener" target="_blank">Inquiry Report – Fabricated structural steel safeguards</a>, Inquiry report no. 115, publicly released 27 November 2026.</li>
+            <li>Australian Border Force, <a href="https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xv/chapter-73" rel="nofollow noopener" target="_blank">Current tariff: Schedule 3, Section XV, Chapter 73</a>, checked 17 December 2026.</li>
+            <li>Build Australia, <a href="https://www.buildaustralia.com.au/news_article/brisbane-and-gold-coast-construction-costs-set-to-jump-in-near-term/" rel="nofollow noopener" target="_blank">Brisbane and Gold Coast construction costs set to jump in near-term</a>, reporting Rider Levett Bucknall, 11 December 2026.</li>
+            <li>ABC News, <a href="https://www.abc.net.au/news/2026-12-08/company-sentenced-over-fatal-curtin-university-roof-collapse/107242776" rel="nofollow noopener" target="_blank">Steel fabrication company Elsdon sentenced over fatal Curtin University roof collapse</a>, published 7–8 December 2026.</li>
+          </ol>
+          <p class="note">Last reviewed: <time datetime={modified}>28 December 2026</time>. Publicly available material as at that date. This is general information, not project advice; code application, approval, certification, classification and fabrication outcomes depend on the project, jurisdiction, date and exact goods.</p>
+        </section>
+
+        <section class="next" aria-labelledby="next-title">
+          <h2 id="next-title">Continue the series</h2>
+          <ul>
+            <li><a href="/en/insights/ncc-2025-prefabricated-steel/">NCC 2025 for prefabricated steel: adoption dates, documentation and what changes</a></li>
+            <li><a href="/en/insights/prefabricated-construction-certification-australia/">Prefabricated construction certification in Australia: what to prepare before 2028</a></li>
+            <li><a href="/en/insights/fabricated-steel-safeguards-landed-cost-australia/">Fabricated structural steel in Australia: safeguards, tariff codes and landed-cost checks</a></li>
+            <li><a href="/en/insights/data-centre-steel-package-australia/">Data centre construction in Australia: the steel package decisions that shape programme</a></li>
+          </ul>
+          <p>Have an Australian project in front of you? Send the building use, jurisdiction, approval route, approximate height or span and target programme, and we will outline what information is needed for a technical review.</p>
+          <a class="button" href="/en/contact/">Start a technical conversation</a>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article{background:#fff}
+  .article-head{background:#f4f7f6;border-bottom:1px solid var(--line);padding:74px 0 46px}
+  .crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:34px}
+  .crumbs a{color:var(--muted)}
+  .crumbs a:hover{color:var(--green)}
+  .kicker{font-size:11px;letter-spacing:.2em;color:var(--green);margin:0 0 16px}
+  .article-head h1{font-size:clamp(30px,3.6vw,50px);line-height:1.28;font-weight:500;margin:0;max-width:940px;letter-spacing:.01em}
+  .standfirst{font-size:18px;line-height:1.85;color:#41544b;max-width:840px;margin:24px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:14px 44px;margin:34px 0 0;padding-top:22px;border-top:1px solid #d9e2dc}
+  .meta div{display:flex;flex-direction:column;gap:4px}
+  .meta dt{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .meta dd{font-size:13px;color:var(--ink);margin:0}
+  .article-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;padding:56px 0 90px;align-items:start}
+  .toc{position:sticky;top:96px}
+  .toc p{font-size:10px;letter-spacing:.18em;color:var(--muted);margin:0 0 14px;text-transform:uppercase}
+  .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+  .toc li{border-bottom:0}
+  .toc a{display:block;padding:7px 0 7px 16px;font-size:13px;line-height:1.5;color:var(--muted);border-left:2px solid transparent;margin-left:-1px}
+  .toc a:hover{color:var(--green);border-left-color:var(--green)}
+  .prose{max-width:820px;min-width:0;font-size:16px;line-height:1.9;color:#2c3733}
+  .prose section{margin-bottom:52px;scroll-margin-top:90px}
+  .prose h2{font-size:clamp(24px,2.3vw,32px);font-weight:500;line-height:1.4;margin:0 0 20px;color:var(--ink);letter-spacing:.01em}
+  .prose h3{font-size:18px;font-weight:600;line-height:1.6;margin:32px 0 12px;color:var(--ink)}
+  .prose p{margin:0 0 18px}
+  .prose a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+  .answer{background:#f4f7f6;border-left:3px solid var(--green);padding:30px 32px 14px;border-radius:2px}
+  .answer h2{margin-top:0}
+  .answer p{font-size:16.5px;color:#25322c}
+  .prose .key-list,.prose .check-list{display:block;list-style:none;margin:0 0 20px;padding:0}
+  .prose .key-list>li,.prose .check-list>li{position:relative;padding:0 0 0 26px;margin-bottom:14px;line-height:1.85;border:0;display:block}
+  .prose .key-list>li:before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--green);border-radius:50%}
+  .prose .check-list>li:before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-size:14px}
+  .step-list{margin:0 0 20px;padding-left:22px}
+  .step-list li{margin-bottom:14px;line-height:1.85}
+  .note{font-size:14px;line-height:1.8;color:#5b6b63;background:#f8faf9;border:1px solid var(--line);padding:16px 18px;margin:22px 0 0}
+  .table-wrap{overflow-x:auto;margin:26px 0 26px;border:1px solid var(--line)}
+  .prose table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+  .prose caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);background:#fafbfa}
+  .prose th,.prose td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .prose thead th{background:#f4f7f6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#42544b;font-weight:600}
+  .prose tbody th{font-weight:500;color:var(--ink)}
+  .prose tbody tr:last-child th,.prose tbody tr:last-child td{border-bottom:0}
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);padding:24px 0 6px}
+  .faq-item h3{margin:0 0 10px;font-size:17.5px;line-height:1.6}
+  .faq-item p{font-size:15.5px;color:#3a4741}
+  .sources{font-size:14px;line-height:1.8;color:#4a5750;padding-left:20px;margin:0 0 20px}
+  .sources li{margin-bottom:10px}
+  .next{border-top:2px solid var(--ink);padding-top:26px}
+  .next ul{padding-left:20px;margin:0 0 18px}
+  .next li{margin-bottom:10px}
+  .next .button{margin-top:6px}
+  @media(max-width:1000px){
+    .article-body{grid-template-columns:minmax(0,1fr);gap:0}
+    .toc{position:static;margin-bottom:38px;border:1px solid var(--line);padding:20px 22px}
+    .toc ol{border-left:0}
+    .toc a{padding-left:0}
+  }
+  @media(max-width:700px){
+    .article-head{padding:40px 0 32px}
+    .crumbs{margin-bottom:22px;font-size:11.5px}
+    .article-head h1{font-size:29px;line-height:1.32}
+    .standfirst{font-size:16px;line-height:1.78}
+    .meta{gap:12px 28px}
+    .article-body{padding:36px 0 60px}
+    .prose{font-size:15.5px;line-height:1.85}
+    .answer{padding:22px 20px 8px}
+    .prose th,.prose td{padding:11px 12px;font-size:13px}
+    .prose table{min-width:640px}
+  }
+</style>
