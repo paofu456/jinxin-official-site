@@ -10,6 +10,7 @@
     "verify:quick": "astro check",
     "verify": "npm run build && node scripts/verify.mjs",
     "verify:delivery": "npm run build && node scripts/verify.mjs --delivery",
+    "verify:routes": "node scripts/verify-routes.mjs",
     "verify:handoff": "node scripts/verify-handoff.mjs"
   },
   "dependencies": {

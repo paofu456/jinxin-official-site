@@ -5,6 +5,15 @@
   "preview_urls": false,
   "send_metrics": false,
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": [
+      "/*",
+      "!/media/*",
+      "!/replica/*",
+      "!/_astro/*"
+    ]
+  },
+  "main": "worker.js"
 }

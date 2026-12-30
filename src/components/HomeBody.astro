@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../i18n/ui';
+import { getNewsCatalog } from '../lib/catalog';
+import company from '../data/company.json';
+import zh from '../data/original-home.html?raw';
+import en from '../data/original-home-en.html?raw';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const english = lang === 'en';
+const prefix = english ? '/en' : '';
+const years = new Date().getUTCFullYear() - Number.parseInt(company.founded, 10);
+const [intro, tail] = (english ? en : zh).replaceAll('{{years}}', String(years)).split('<!-- HOME_NEWS -->');
+const [end, footer] = tail.split('<!-- SITE_FOOTER -->');
+const [lead, ...more] = getNewsCatalog(lang).slice(0, 4);
+const read = english ? 'Read More' : '查看更多';
+---
+<Fragment set:html={intro}/>
+{lead && <>
+  <div class="hnews-le">
+    <div class="clearfix hnews-fir">
+      <h2 class="hnews-title" id="home-news-title">{english ? 'News Center' : '新闻中心'}</h2>
+    </div>
+    <div class="hnews-top">
+      <a class="m-pic" href={prefix + lead.path}><img alt={lead.title} src={lead.image}/></a>
+      <div class="m-cont">
+        <a class="btn-read" href={prefix + lead.path}>{english ? read : '查看详情'}</a>
+        <div class="m-box">
+          <a class="m-tit" href={prefix + lead.path}>{lead.title}</a>
+          <div class="m-des">{lead.summary}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hnews-ri">
+    <div class="clearfix hnews-fir"><a class="btn-read" href={prefix + '/news/'}>{read}</a></div>
+    <div class="hnews-list">
+      {more.map(item => <div class="hnews-item">
+        <div class="m-head">{english ? 'Company News' : '公司新闻'}</div>
+        <a class="m-tit" href={prefix + item.path}>{item.title}</a>
+        <a class="btn-read" href={prefix + item.path}>{read}</a>
+      </div>)}
+    </div>
+  </div>
+</>}
+<Fragment set:html={end}/>
+<SiteFooter lang={lang}/>
+<Fragment set:html={footer}/>

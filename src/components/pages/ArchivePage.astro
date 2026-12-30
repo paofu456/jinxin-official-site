@@ -55,7 +55,8 @@ const recordMeta=archiveSeo?.[page.path]??certificateSeo?.[page.path];
 const description=recordMeta?.description??(lang==='en'?describeEnglish(record.text||'',`${record.title} — ${company.description}`):((record.text||'').trim().slice(0,150)||`${record.title} — ${company.description}`));
 const submenu=lang==='en'?record.submenu.map(item=>({...item,href:/^\/(article|page|download)\//.test(item.href)?'/en'+item.href:item.href})):record.submenu;
 const contentHtml=localizeArchiveHtml(record.html,lang);
-const noindex=lang==='en'&&page.path==='/article/zzzs/p1.html';
+const duplicateQualification = page.path === '/article/zzzs/p1.html';
+const noindex = lang === 'en' && duplicateQualification;
 const canonicalUrl=(path:string)=>siteConfig.siteUrl?new URL(path,siteConfig.siteUrl).toString():path;
 const qualificationStructuredData=lang==='en'&&page.path==='/article/zzzs.html'?JSON.stringify({
   '@context':'https://schema.org',
@@ -82,7 +83,7 @@ const qualificationStructuredData=lang==='en'&&page.path==='/article/zzzs.html'?
   ],
 }):undefined;
 ---
-<Layout title={recordMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={alternate} structuredData={qualificationStructuredData}>
+<Layout title={recordMeta?.title??record.title} description={description} noindex={noindex} showInquiry={false} lang={lang} alternate={duplicateQualification && lang === 'zh' ? '/en/article/zzzs.html' : alternate} hreflang={duplicateQualification ? false : alternate} structuredData={qualificationStructuredData}>
 {untranslated&&<div class="wrap" style="padding-top:24px"><aside class="record-note" lang="en">{strings.zhOnlyNote}</aside></div>}
 {isContact?<CompanyContact lang={lang}/>:project?<ProjectDetail project={project} lang={lang}/>:corporate?<CorporateRecord page={record} lang={lang}/>:page.kind==='news'?<NewsRecord page={record} lang={lang}/>:<>
 <section class={'page-heading '+(page.kind==='project'?'project-heading':'')}><div class="wrap"><div class="breadcrumbs"><a href={toLocalePath(lang,'/')}>{strings.breadcrumbHome}</a><span>/</span><span>{category}</span></div><h1>{record.title}</h1><p>{page.kind==='project'?strings.projectHeadingText:page.kind==='news'?strings.newsHeadingText:strings.defaultHeadingText}</p></div></section>
