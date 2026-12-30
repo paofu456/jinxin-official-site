@@ -1,13 +1,19 @@
 ---
 slug: prefabricated-steel-building
-title: Prefabricated Steel Structure Building
-summary: Prefabricated steel buildings delivered through GSIN's assembled steel structure light-panel system, from coordinated design and factory fabrication to assembled installation.
+title: Prefabricated Steel Buildings
+summary: GSIN combines factory-made steel frames with lightweight wall panels for housing, schools and healthcare buildings. Compare systems and project examples before requesting a quote.
 draft: false
 featured: true
 order: 3
 images:
   - src: /media/products/prefabricated-steel-building.jpg
     alt: Facade of an assembled steel structure high-rise building
+  - src: /media/products/shenzhen-school.webp
+    alt: Shenzhen prefabricated school building viewed from above
+  - src: /media/products/longgang-hospital-frame.webp
+    alt: Steel columns and beams during assembly at the Longgang hospital site
+  - src: /media/products/longgang-hospital-modules.webp
+    alt: Prefabricated hospital units on the steel support frame in Longgang
 specifications:
   - label: Technical system
     value: Assembled steel structure light-panel building system (steel-structure body + light-weight cladding system + assembled building technology)
@@ -18,38 +24,31 @@ specifications:
   - label: Representative projects
     value: Cumark Tower, Guangming Science City Exhibition Center, Taizhou Nanyun Jiayuan, transitional business premises of Longgang Fourth People's Hospital
 seo:
-  title: Prefabricated Steel Structure Building | GSIN
-  description: GSIN delivers prefabricated steel structure buildings through its assembled steel-structure light-panel system, with projects including Cumark Tower.
+  title: Prefabricated Steel Buildings and Panel Systems | GSIN
+  description: See how GSIN coordinates steel framing, ALC panels, services and fit-out. Compare prefabricated schools, housing and hospital buildings in China.
+faqs:
+  - question: "How should we compare construction schedules?"
+    answer: "Ask each bidder to separate design review, factory production, freight, site assembly and fit-out. Check whether the quoted period starts at drawing approval or at site handover."
+  - question: "Can GSIN supply just the structural frame and wall panels?"
+    answer: "Identify the components you need and the work your local team will perform. GSIN will review the drawings and confirm the proposed scope, interfaces and exclusions in the quotation."
 ---
 
-Prefabricated steel structure buildings combine factory-made steel components with a lightweight building envelope and an organized site-assembly process. GSIN's assembled steel structure light-panel building system brings the structural frame, cladding system and assembly method together as one coordinated building system.
+## Four systems to coordinate before fabrication
 
-The system was developed on the basis of GSIN's own steel structure fabrication and installation technology. Since 2010, the company has worked with research institutes including the China Academy of Building Research, Tsinghua University and Chongqing University on its development and application.
+- **Structural frame.** Steel columns, beams and floor decks establish the structural grid. Confirm the loads, spans and floor openings before releasing steel for production.
+- **Building envelope.** Coordinate panel joints and openings with the frame. At Cumark Tower, the design combined ALC wall panels, steel-bar truss floor decks and an insulated low-E curtain wall.
+- **Mechanical, electrical and plumbing services.** Check pipe routes, risers and penetrations against beam positions and ceiling clearances.
+- **Interior fit-out.** Set room layouts, partitions and finishes early so that factory-made components align with the site works.
 
-## What the GSIN system includes
+The four systems describe the design interfaces. Each quotation identifies which components GSIN supplies and which trades the local contractor coordinates.
 
-- **Steel-structure body:** the primary structural frame, manufactured for coordinated site assembly.
-- **Lightweight cladding system:** exterior and interior building envelope components integrated with the steel frame.
-- **Assembled building technology:** standardized design, factory-based production, assembled installation and information-based management brought into one delivery process.
+## From drawings to site assembly
 
-The system can be configured for different building types rather than following one fixed material package. In the Cumark Tower application, ALC high-performance concrete panels were used for the exterior and interior walls, steel-bar truss decks for the floors, and an insulating LOW-E curtain-wall system for the facade. The building was designed to the national three-star green building standard.
+Review the structural grid and envelope details, agree the component list, then schedule factory fabrication and deliveries in erection order. Once the frame is in place, site teams can install panels and coordinate services and finishes. For Australian projects, see [which details to agree before fabrication](/en/insights/prefabricated-steel-design-freeze-australia/).
 
-## What GSIN delivers
+## School design and construction schedules
 
-GSIN's business system is organized around professional design, factory-based manufacturing and standardized installation. Depending on the agreed contract, a prefabricated steel building project can bring together structural coordination, component fabrication and site assembly. The specific scope of work is defined for each project.
-
-This approach is intended to connect design decisions with fabrication details and installation sequence before work reaches the site. It also allows the steel frame and lightweight envelope to be planned as parts of the same building system.
-
-## Where prefabricated steel buildings are used
-
-GSIN has applied the system to projects across several building types:
-
-- multi-storey and high-rise buildings
-- exhibition and public buildings
-- residential projects
-- hospital transition facilities and modular combinations
-
-These applications use different layouts, facade systems and project programmes. The common starting point is a coordinated steel structure and building-envelope system, followed by project-specific design and construction planning.
+A Shenzhen school with 48 classes and 2,160 places uses 12,319 m² of floor area. Repeated classrooms allow the design team to coordinate the structural grid with recurring wall openings. When comparing schedules, check whether the construction period includes factory production and fit-out.
 
 ## Representative projects
 
@@ -63,11 +62,11 @@ These applications use different layouts, facade systems and project programmes.
 
 ### Guangming Science City Exhibition Center
 
-[Guangming Science City Exhibition Center](/en/projects/guangming-science-city-exhibition-center/) has a total floor area of 4,390 m² and a 35-day construction period. It demonstrates how prefabricated steel construction can respond to a compact public-building programme.
+[Guangming Science City Exhibition Center](/en/projects/guangming-science-city-exhibition-center/) has a total floor area of 4,390 m² and a 35-day construction period. This period applies to the exhibition centre alone.
 
-### Longgang Fourth People's Hospital Longshan Transitional Business Premises
+### Longgang Fourth People’s Hospital
 
-[This project](/en/projects/longgang-fourth-hospital/) is a steel structure and modular combination building in Longgang District, Shenzhen. It provides 2,665.43 m² of new floor area as transitional business premises during the hospital's reconstruction and expansion.
+[The Longshan transitional facility](/en/projects/longgang-fourth-hospital/) combines structural steel and prefabricated modules in Longgang District, Shenzhen. It provides 2,665.43 m² of new floor area as transitional business premises during the hospital's reconstruction and expansion.
 
 Project parameters are overall project data; our specific scope of work is subject to the contract.
 
@@ -77,7 +76,7 @@ Cumark Tower received project recognition including the 2017 Guangdong Steel Str
 
 The company's published intellectual-property record includes 10 software copyrights, 7 invention patents, 49 utility models and 7 registered trademarks.
 
-## Related information
+## Planning your project
 
 - [Assembled steel structure light-panel building system](/en/page/zpsgjgqbjztx.html)
 - [Steel structure qualifications and certifications](/en/article/zzzs.html)

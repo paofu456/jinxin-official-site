@@ -4,8 +4,8 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import HomeBody from '../../components/HomeBody.astro';
 import { siteConfig } from '../../../site.config';
 import { entityIds, websiteSchema } from '../../lib/schema';
-const homeTitle='GSIN | Steel Structure & Prefabricated Construction';
-const homeDescription='Founded in 1998 in Shenzhen, GSIN provides design, factory fabrication and installation for super high-rise, long-span and prefabricated steel structures.';
+const homeTitle='Structural Steel Fabrication in China & Prefab Buildings | GSIN';
+const homeDescription='GSIN fabricates structural steel in Shenzhen, China. Explore high-rise frames, long-span roofs and prefabricated buildings, or request a project quote.';
 const siteUrl=siteConfig.siteUrl??'https://www.szgsin.com/';
 const absoluteUrl=(path:string)=>new URL(path,siteUrl).toString();
 const englishHomeUrl=absoluteUrl('/en/');
@@ -28,3 +28,54 @@ const structuredData=JSON.stringify({
 });
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><SeoHead title={homeTitle} description={homeDescription} lang="en" alternatePath="/" structuredData={structuredData}/><link rel="stylesheet" href="/replica/skin/jx/css/reset.css"/><link rel="stylesheet" href="/replica/skin/jx/css/fullpage.min.css"/><link rel="stylesheet" href="/replica/skin/jx/css/style.css"/><link rel="stylesheet" href="/replica/home.css"/><script is:inline src="/replica/skin/jx/js/jquery.min.js"></script></head><body><SiteHeader home lang="en"/><HomeBody lang="en"/><script is:inline src="/replica/skin/jx/js/fullpage.min.js"></script><script is:inline src="/replica/skin/jx/js/jquery.flexslider.js"></script><script is:inline src="/replica/skin/jx/js/jquery.counterup.js"></script><script is:inline src="/replica/skin/jx/js/main.js"></script><script is:inline src="/replica/home.js"></script></body></html>
+
+<style is:global>
+  #home-slider .slides a { position: relative; color: white; }
+  #home-slider .slides img { width: 100%; height: 100%; object-fit: cover; }
+  #home-slider .slides a::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(9,31,30,.72), rgba(9,31,30,.42) 55%, transparent 94%),
+                linear-gradient(transparent 64%, rgba(6,24,25,.56));
+  }
+  #home-slider .slides a > span {
+    position: absolute; z-index: 1; left: 15%; bottom: 11%;
+    font-size: clamp(14px, 1.3vw, 21px);
+  }
+  .gsin-intro {
+    position: absolute; left: 15%; top: 51%; transform: translateY(-50%);
+    color: white; pointer-events: none; z-index: 3;
+  }
+  .gsin-intro p { font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
+  .gsin-intro h1 { font-size: clamp(32px, 4.2vw, 76px); line-height: 1.14; font-weight: 400; margin: .32em 0 .55em; }
+  .gsin-intro a { pointer-events: auto; background: #177450; }
+  .h-about-tit h2 { font-size: clamp(28px, 2.5vw, 42px); font-weight: 400; }
+  .p-about-des a, .gsin-qualifications { color: #177450; text-decoration: underline; }
+  .gsin-qualifications { margin-left: 22px; }
+  .home-about .h-about-j .m-num { display: flex; justify-content: center; }
+  .home-about .h-about-j .sup { position: static; margin-left: 2px; }
+  .home-about .h-about-j .single-num { font-size: clamp(24px, 2.35vw, 46px); }
+  @media (min-width: 801px) {
+    .home-about .h-about-cont { padding: max(110px, 15vh) 6% 0 5%; }
+    .home-about .p-about-des { margin-bottom: 3vh; }
+    .home-about .h-about-j { display: grid; grid-template-columns: repeat(4, 1fr); margin: 6vh 0 0; }
+    .home-about .h-about-j li { padding: 0; }
+  }
+  @media (min-width: 801px) and (max-height: 800px) {
+    .home-about .h-about-cont { padding-top: 110px; }
+    .home-about .p-about-word { margin: 10px 0; line-height: 1.3; }
+    .home-about .h-about-j { margin-top: 24px; }
+  }
+  @media (max-width: 1100px) {
+    #home-slider .flex-direction-nav .flex-prev { left: 18px; }
+    #home-slider .flex-direction-nav .flex-next { right: 18px; }
+    .home-about .h-about-j .m-tit { white-space: normal; }
+  }
+  @media (max-width: 800px) {
+    #fullpage .sec-banner { min-height: 360px; }
+    #home-slider .slides a > span, .gsin-intro { left: 6%; }
+    #home-slider .slides a > span { bottom: 14%; }
+    .gsin-intro { top: 43%; }
+    .gsin-intro h1 { font-size: clamp(21px, 6.3vw, 36px); }
+    .gsin-intro p { font-size: 12px; }
+  }
+</style>

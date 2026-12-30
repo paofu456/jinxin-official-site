@@ -1,7 +1,7 @@
 ---
 slug: steel-urban-facility
-title: Steel Structure Urban Operation Building Products
-summary: Prefabricated steel structure products for urban public spaces, delivered as integrated units with functional modules configured for the use scenario.
+title: Modular Public Toilets and Retail Pavilions
+summary: The T-BOX Z1 combines a public toilet and an unattended retail space in one prefabricated steel pavilion. Site operators can review the layout and utility connections before requesting a quotation.
 draft: false
 featured: false
 order: 4
@@ -16,14 +16,23 @@ specifications:
   - label: Functional combination
     value: Public toilet + unmanned retail
 seo:
-  title: Steel Structure Urban Operation Building Products | GSIN
-  description: GSIN's prefabricated steel structure urban operation products, represented by the smart prefabricated station, combine functional modules for integrated delivery.
+  title: Modular Public Toilets with Retail | T-BOX Z1 | GSIN
+  description: Explore the GSIN T-BOX Z1 steel pavilion for public toilets and unattended retail. Check site access, utilities and the scope of supply before requesting a quote.
+faqs:
+  - question: "Which site details should we provide?"
+    answer: "Send a dimensioned site plan, expected visitor numbers, accessible route requirements, utility locations and any restrictions on truck or crane access."
+  - question: "Are fixtures and retail equipment included?"
+    answer: "List the fixtures, vending equipment and connections required. The quotation should identify what the factory supplies and which items the operator or local trades will provide."
 ---
 
-Urban operation building products address small-scale building needs in urban public spaces. With prefabricated steel structures as the main body, the main structure and cladding system can be fabricated in the factory and then transported to the site for rapid assembly.
+## T-BOX Z1 layout
 
-## Smart prefabricated station (T-BOX Z1)
+The [T-BOX Z1 smart pavilion](/en/projects/t-box-z1-smart-pavilion/) puts two functions under one roof. When planning the entrances, allow space for visitors using the toilets and for staff restocking the retail area.
 
-The current product is the smart prefabricated station, configured with a "public toilet + unmanned retail" functional combination; the specific configuration and delivery scope are determined per project.
+## Preparing a site for assembly
 
-- [View the smart prefabricated station project](/en/projects/t-box-z1-smart-pavilion/)
+The steel frame and cladding can be fabricated in the factory for assembly on site. Confirm the position of the foundation, water supply, drainage and electrical connections before the layout is finalised. Check access for deliveries with the site operator.
+
+For larger facilities, compare the [prefabricated steel building system](/en/products/prefabricated-steel-building/).
+
+[Request a T-BOX site review](/en/contact/)
